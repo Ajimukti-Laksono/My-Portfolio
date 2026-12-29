@@ -24,14 +24,13 @@ export default function ConfettiSubmitButton({
 
     const particles = [];
     const colors = [
-      "#6366f1", // Indigo
-      "#3b82f6", // Blue
-      "#8b5cf6", // Purple
-      "#a855f7", // Violet
-      "#06b6d4", // Cyan
-      "#10b981", // Emerald
-      "#f59e0b", // Amber / Gold
-      "#ec4899", // Pink
+      "#1F3A4D", // Prussian Ink
+      "#2C4C63", // Deep Petrol
+      "#477A99", // Steel Petrol
+      "#6E9AB5", // Satin Steel
+      "#98BDD4", // Ice Steel
+      "#B8CCD9", // Brushed Silver
+      "#DCE7EE", // Platinum
     ];
 
     const originX = canvas.width / 2;
@@ -118,39 +117,40 @@ export default function ConfettiSubmitButton({
       <button
         type="submit"
         disabled={disabled || status === "sending"}
-        className={`relative z-20 w-full sm:w-auto min-w-[220px] px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white shadow-xl transition-all duration-300 flex items-center justify-center gap-2.5 active:scale-95 disabled:opacity-75 select-none ${className}`}
+        className={`relative z-20 w-full sm:w-auto min-w-[220px] px-8 py-3.5 rounded-full font-bold text-sm sm:text-base shadow-xl transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2.5 active:scale-95 disabled:opacity-75 select-none ${className}`}
         style={{
-          backgroundColor: "#181926",
-          border: "1px solid rgba(255, 255, 255, 0.12)",
+          background: currentColors.gradient?.primary || "linear-gradient(135deg, #1F3A4D 0%, #132634 100%)",
+          color: currentColors.text?.onPrimary || "#F6F8FA",
+          border: `1px solid ${currentColors.border || "rgba(255, 255, 255, 0.12)"}`,
           boxShadow:
             status === "sent"
-              ? "0 12px 30px -5px rgba(16, 185, 129, 0.45)"
-              : "0 12px 28px -6px rgba(0, 0, 0, 0.4)",
+              ? "0 12px 30px -5px rgba(16, 185, 129, 0.35)"
+              : "0 12px 28px -6px rgba(15, 24, 32, 0.28)",
         }}
       >
-        {/* State 1: Sending / Loading (3 animated blue dots) */}
+        {/* State 1: Sending / Loading (3 animated dots) */}
         {status === "sending" && (
           <div className="flex items-center gap-1.5 py-1">
-            <span className="w-2 h-2 rounded-full bg-blue-400 animate-bounce [animation-delay:-0.3s]" />
-            <span className="w-2 h-2 rounded-full bg-blue-400 animate-bounce [animation-delay:-0.15s]" />
-            <span className="w-2 h-2 rounded-full bg-blue-400 animate-bounce" />
+            <span className="w-2 h-2 rounded-full animate-bounce [animation-delay:-0.3s]" style={{ backgroundColor: currentColors.text?.onPrimary || "#F6F8FA" }} />
+            <span className="w-2 h-2 rounded-full animate-bounce [animation-delay:-0.15s]" style={{ backgroundColor: currentColors.text?.onPrimary || "#F6F8FA" }} />
+            <span className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: currentColors.text?.onPrimary || "#F6F8FA" }} />
           </div>
         )}
 
-        {/* State 2: Success (Green Checkmark + Text) */}
+        {/* State 2: Success (Checkmark + Text) */}
         {status === "sent" && (
-          <div className="flex items-center gap-2 text-emerald-400 animate-scale-in">
-            <Check size={18} strokeWidth={3} className="text-emerald-400" />
-            <span className="text-white font-bold tracking-wide">
+          <div className="flex items-center gap-2 animate-scale-in">
+            <Check size={18} strokeWidth={3} />
+            <span className="font-bold tracking-wide">
               {language === "en" ? "Success" : "Pesan Terkirim"}
             </span>
           </div>
         )}
 
-        {/* State 3: Default Idle State (Blue Arrow + Text) */}
+        {/* State 3: Default Idle State (Arrow + Text) */}
         {status !== "sending" && status !== "sent" && (
           <>
-            <span className="flex items-center justify-center text-blue-400 transition-transform duration-300 group-hover:translate-y-0.5">
+            <span className="flex items-center justify-center opacity-85 transition-transform duration-300 group-hover:translate-y-0.5">
               <ArrowDown size={17} strokeWidth={2.8} />
             </span>
             <span className="tracking-wide">

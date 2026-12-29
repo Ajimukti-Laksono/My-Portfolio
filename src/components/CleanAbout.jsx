@@ -5,9 +5,9 @@ import { projectsData } from '../data/projects';
 import { experienceData } from '../data/experience';
 
 export default function CleanAbout({ t, isDarkMode, currentColors, professionalData }) {
-  // Simple, solid colors for a clean layout
-  const cardBg = isDarkMode ? "rgba(255, 255, 255, 0.03)" : "#FFFFFF";
-  const borderColor = isDarkMode ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)";
+  // Prussian Petrol & Platinum frosted surfaces
+  const cardBg = currentColors.card;
+  const borderColor = currentColors.border;
   const completedProjectsCount = projectsData.filter(p => !p.comingSoon).length;
 
   return (
@@ -27,7 +27,7 @@ export default function CleanAbout({ t, isDarkMode, currentColors, professionalD
         </div>
         
         <div 
-          className="rounded-2xl p-6 border shadow-sm flex flex-col gap-4" 
+          className="rounded-2xl p-6 border shadow-sm backdrop-blur-md flex flex-col gap-4" 
           style={{ backgroundColor: cardBg, borderColor }}
         >
           <div className="flex items-center gap-3">
@@ -80,13 +80,13 @@ export default function CleanAbout({ t, isDarkMode, currentColors, professionalD
           ].map((item, idx) => (
             <div 
               key={idx} 
-              className="flex items-center gap-4 p-4 rounded-xl border transition-colors hover:shadow-sm" 
+              className="flex items-center gap-4 p-4 rounded-xl border backdrop-blur-md transition-colors hover:shadow-sm" 
               style={{ backgroundColor: cardBg, borderColor }}
             >
               <div 
                 className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                 style={{
-                  backgroundColor: isDarkMode ? "rgba(252, 163, 17, 0.1)" : "rgba(217, 119, 6, 0.1)",
+                  backgroundColor: currentColors.badgeBg,
                   color: currentColors.text.accent,
                 }}
               >

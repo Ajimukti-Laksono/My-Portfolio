@@ -180,21 +180,21 @@ export default function ExperienceCardDeck({
                   : isAnimating
                   ? "transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease"
                   : "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease",
-                backgroundColor: isDarkMode ? "#0f172a" : "#ffffff",
+                backgroundColor: isDarkMode ? "#0F171F" : "#ffffff",
                 borderColor: isDarkMode
                   ? isTop
-                    ? "rgba(99, 102, 241, 0.45)"
-                    : "rgba(255, 255, 255, 0.15)"
+                    ? "rgba(152, 189, 212, 0.42)"
+                    : "rgba(152, 189, 212, 0.16)"
                   : isTop
-                  ? "rgba(59, 130, 246, 0.45)"
-                  : "rgba(0, 0, 0, 0.12)",
+                  ? "rgba(31, 58, 77, 0.35)"
+                  : "rgba(31, 58, 77, 0.14)",
                 boxShadow: isDarkMode
                   ? isTop
-                    ? "0 20px 40px -8px rgba(0, 0, 0, 0.8), 0 0 25px rgba(99, 102, 241, 0.2)"
+                    ? "0 20px 40px -8px rgba(0, 0, 0, 0.8), 0 0 25px rgba(152, 189, 212, 0.16)"
                     : "0 12px 24px -6px rgba(0, 0, 0, 0.6)"
                   : isTop
-                  ? "0 20px 40px -10px rgba(0, 0, 0, 0.2), 0 0 25px rgba(59, 130, 246, 0.12)"
-                  : "0 10px 20px -6px rgba(0, 0, 0, 0.1)",
+                  ? "0 20px 40px -10px rgba(15, 24, 32, 0.18), 0 0 25px rgba(31, 58, 77, 0.10)"
+                  : "0 10px 20px -6px rgba(15, 24, 32, 0.08)",
               }}
             >
               {/* Photo Image */}
@@ -220,7 +220,7 @@ export default function ExperienceCardDeck({
                     e.stopPropagation();
                     if (onSelectPhoto) onSelectPhoto(item);
                   }}
-                  className="absolute top-3 left-3 p-2 rounded-full bg-black/60 hover:bg-blue-600 text-white backdrop-blur-md border border-white/20 transition-all hover:scale-110 shadow-md opacity-0 group-hover/card:opacity-100"
+                  className="absolute top-3 left-3 p-2 rounded-full bg-black/60 hover:bg-[#1F3A4D] text-white backdrop-blur-md border border-white/20 transition-all hover:scale-110 shadow-md opacity-0 group-hover/card:opacity-100"
                   title={language === "en" ? "Fullscreen View" : "Perbesar Foto"}
                 >
                   <ZoomIn size={14} />
@@ -253,8 +253,8 @@ export default function ExperienceCardDeck({
             disabled={isAnimating}
             className="p-2 sm:p-2.5 rounded-full border backdrop-blur-md transition-all hover:scale-110 active:scale-90 shadow-sm disabled:opacity-40"
             style={{
-              backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.8)" : "rgba(241, 245, 249, 0.9)",
-              borderColor: isDarkMode ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.1)",
+              backgroundColor: currentColors.subtleBg || (isDarkMode ? "rgba(22, 34, 46, 0.65)" : "rgba(235, 241, 245, 0.85)"),
+              borderColor: currentColors.border || (isDarkMode ? "rgba(152, 189, 212, 0.18)" : "rgba(31, 58, 77, 0.15)"),
               color: currentColors.text.primary,
             }}
             title={language === "en" ? "Previous Photo" : "Foto Sebelumnya"}
@@ -266,8 +266,8 @@ export default function ExperienceCardDeck({
           <div
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border backdrop-blur-md"
             style={{
-              backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.6)" : "rgba(241, 245, 249, 0.8)",
-              borderColor: isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.08)",
+              backgroundColor: currentColors.subtleBg || (isDarkMode ? "rgba(22, 34, 46, 0.65)" : "rgba(235, 241, 245, 0.85)"),
+              borderColor: currentColors.border || (isDarkMode ? "rgba(152, 189, 212, 0.18)" : "rgba(31, 58, 77, 0.15)"),
             }}
           >
             {photos.map((_, i) => (
@@ -279,8 +279,12 @@ export default function ExperienceCardDeck({
                 }}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   i === activePhoto.originalIndex
-                    ? "w-5 bg-blue-600 shadow-sm"
-                    : "w-1.5 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400"
+                    ? isDarkMode
+                      ? "w-5 bg-[#98BDD4] shadow-sm"
+                      : "w-5 bg-[#1F3A4D] shadow-sm"
+                    : isDarkMode
+                    ? "w-1.5 bg-white/25 hover:bg-white/40"
+                    : "w-1.5 bg-slate-300 hover:bg-slate-400"
                 }`}
                 title={`Foto ${i + 1}`}
               />
@@ -295,8 +299,8 @@ export default function ExperienceCardDeck({
             disabled={isAnimating}
             className="p-2 sm:p-2.5 rounded-full border backdrop-blur-md transition-all hover:scale-110 active:scale-90 shadow-sm disabled:opacity-40"
             style={{
-              backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.8)" : "rgba(241, 245, 249, 0.9)",
-              borderColor: isDarkMode ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.1)",
+              backgroundColor: currentColors.subtleBg || (isDarkMode ? "rgba(22, 34, 46, 0.65)" : "rgba(235, 241, 245, 0.85)"),
+              borderColor: currentColors.border || (isDarkMode ? "rgba(152, 189, 212, 0.18)" : "rgba(31, 58, 77, 0.15)"),
               color: currentColors.text.primary,
             }}
             title={language === "en" ? "Next Photo" : "Foto Selanjutnya"}
@@ -310,10 +314,11 @@ export default function ExperienceCardDeck({
                 e.stopPropagation();
                 onSelectPhoto(activePhoto);
               }}
-              className="p-2 sm:p-2.5 rounded-full border backdrop-blur-md transition-all hover:scale-110 active:scale-90 shadow-sm text-blue-500 hover:bg-blue-500/10"
+              className="p-2 sm:p-2.5 rounded-full border backdrop-blur-md transition-all hover:scale-110 active:scale-90 shadow-sm hover:opacity-85"
               style={{
-                backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.8)" : "rgba(241, 245, 249, 0.9)",
-                borderColor: isDarkMode ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.1)",
+                backgroundColor: currentColors.subtleBg || (isDarkMode ? "rgba(22, 34, 46, 0.65)" : "rgba(235, 241, 245, 0.85)"),
+                borderColor: currentColors.border || (isDarkMode ? "rgba(152, 189, 212, 0.18)" : "rgba(31, 58, 77, 0.15)"),
+                color: currentColors.text?.accent,
               }}
               title={language === "en" ? "Zoom Fullscreen" : "Perbesar Layar Penuh"}
             >

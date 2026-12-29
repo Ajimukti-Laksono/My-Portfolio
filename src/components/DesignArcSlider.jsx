@@ -333,19 +333,17 @@ export default function DesignArcSlider({
         <div
           className="relative inline-grid grid-cols-2 p-1 rounded-xl border backdrop-blur-md shadow-xs"
           style={{
-            backgroundColor: isDarkMode
-              ? "rgba(15, 23, 42, 0.6)"
-              : "rgba(248, 250, 252, 0.9)",
-            borderColor: isDarkMode
-              ? "rgba(255, 255, 255, 0.08)"
-              : "rgba(0, 0, 0, 0.06)",
+            backgroundColor: currentColors.subtleBg || (isDarkMode
+              ? "rgba(15, 23, 31, 0.6)"
+              : "rgba(235, 241, 245, 0.85)"),
+            borderColor: currentColors.border,
           }}
         >
-          {/* Animated Sliding Pill (Abu Muda / Light Gray Tone) */}
+          {/* Animated Sliding Pill */}
           <div
             className="absolute top-1 bottom-1 rounded-lg shadow-xs transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
             style={{
-              backgroundColor: isDarkMode ? "rgba(51, 65, 85, 0.85)" : "#e2e8f0",
+              backgroundColor: isDarkMode ? "rgba(152, 189, 212, 0.16)" : "#DCE6ED",
               left: model === "desktop" ? "4px" : "calc(50% + 2px)",
               width: "calc(50% - 6px)",
             }}
@@ -485,14 +483,14 @@ export default function DesignArcSlider({
                   transform: `translate3d(${x}px, ${y}px, 0px) rotateZ(${rotateZ}deg) rotateY(${rotateY}deg) scale(${scale})`,
                   opacity,
                   zIndex,
-                  backgroundColor: isDarkMode ? "#0f172a" : "#ffffff",
+                  backgroundColor: isDarkMode ? "#0F171F" : "#ffffff",
                   borderColor: isDarkMode
                     ? isCenter
-                      ? "rgba(255, 255, 255, 0.25)"
-                      : "rgba(255, 255, 255, 0.1)"
+                      ? "rgba(152, 189, 212, 0.36)"
+                      : "rgba(152, 189, 212, 0.14)"
                     : isCenter
-                    ? "rgba(0, 0, 0, 0.15)"
-                    : "rgba(0, 0, 0, 0.08)",
+                    ? "rgba(31, 58, 77, 0.28)"
+                    : "rgba(31, 58, 77, 0.12)",
                   boxShadow: isDarkMode
                     ? isCenter
                       ? "0 25px 55px -10px rgba(0, 0, 0, 0.85)"
@@ -529,9 +527,13 @@ export default function DesignArcSlider({
                       e.stopPropagation();
                       setSelectedModalProject(slide);
                     }}
-                    className={`absolute bottom-3 right-3 p-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg backdrop-blur-md transition-all hover:scale-110 ${
+                    className={`absolute bottom-3 right-3 p-2 rounded-full shadow-lg backdrop-blur-md transition-all hover:scale-110 ${
                       isCenter ? "opacity-90 hover:opacity-100" : "opacity-0 group-hover:opacity-100"
                     }`}
+                    style={{
+                      background: currentColors.gradient?.primary,
+                      color: currentColors.text?.onPrimary,
+                    }}
                     title={language === "en" ? "Zoom Preview" : "Perbesar Desain"}
                   >
                     <ZoomIn size={14} />
@@ -550,12 +552,8 @@ export default function DesignArcSlider({
             aria-label="Previous Design"
             className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-md group disabled:opacity-30 pointer-events-auto"
             style={{
-              backgroundColor: isDarkMode
-                ? "rgba(15, 23, 42, 0.8)"
-                : "rgba(255, 255, 255, 0.9)",
-              borderColor: isDarkMode
-                ? "rgba(255, 255, 255, 0.15)"
-                : "rgba(0, 0, 0, 0.1)",
+              backgroundColor: currentColors.card,
+              borderColor: currentColors.border,
               color: currentColors.text.primary,
             }}
           >
@@ -571,12 +569,8 @@ export default function DesignArcSlider({
             aria-label="Next Design"
             className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-md group disabled:opacity-30 pointer-events-auto"
             style={{
-              backgroundColor: isDarkMode
-                ? "rgba(15, 23, 42, 0.8)"
-                : "rgba(255, 255, 255, 0.9)",
-              borderColor: isDarkMode
-                ? "rgba(255, 255, 255, 0.15)"
-                : "rgba(0, 0, 0, 0.1)",
+              backgroundColor: currentColors.card,
+              borderColor: currentColors.border,
               color: currentColors.text.primary,
             }}
           >
@@ -596,8 +590,12 @@ export default function DesignArcSlider({
             aria-label={`Desain ${i + 1}`}
             className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
               i === activeSlideIndex
-                ? "w-8 bg-blue-600 rounded-full"
-                : "w-2 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 hover:w-3"
+                ? isDarkMode
+                  ? "w-8 bg-[#98BDD4] rounded-full"
+                  : "w-8 bg-[#1F3A4D] rounded-full"
+                : isDarkMode
+                ? "w-2 bg-white/20 hover:bg-white/35 hover:w-3"
+                : "w-2 bg-slate-300 hover:bg-slate-400 hover:w-3"
             }`}
           />
         ))}
@@ -620,7 +618,7 @@ export default function DesignArcSlider({
 
           <h3
             onClick={() => setSelectedModalProject(currentActiveProject)}
-            className="text-xl sm:text-2xl font-extrabold hover:text-blue-500 cursor-pointer transition-colors leading-tight mb-3"
+            className="text-xl sm:text-2xl font-extrabold hover:opacity-80 cursor-pointer transition-opacity leading-tight mb-3"
             style={{ color: currentColors.text.primary }}
           >
             {currentActiveProject.title[language] || currentActiveProject.title.id}
@@ -633,10 +631,8 @@ export default function DesignArcSlider({
                 key={idx}
                 className="px-2.5 py-0.5 text-[11px] sm:text-xs font-medium rounded-md border"
                 style={{
-                  backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.6)" : "rgba(241, 245, 249, 0.8)",
-                  borderColor: isDarkMode
-                    ? "rgba(255, 255, 255, 0.08)"
-                    : "rgba(0, 0, 0, 0.08)",
+                  backgroundColor: currentColors.subtleBg,
+                  borderColor: currentColors.border,
                   color: currentColors.text.secondary,
                 }}
               >
@@ -652,7 +648,7 @@ export default function DesignArcSlider({
               className="h-10 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:opacity-95 hover:scale-[1.03] active:scale-95"
               style={{
                 background: currentColors.gradient.primary,
-                color: "white",
+                color: currentColors.text.onPrimary,
               }}
             >
               <ZoomIn size={14} />
@@ -687,8 +683,8 @@ export default function DesignArcSlider({
           <div
             className="relative w-full max-w-4xl max-h-[90vh] rounded-3xl overflow-hidden border shadow-2xl flex flex-col animate-scale-up"
             style={{
-              backgroundColor: isDarkMode ? "#0f172a" : "#ffffff",
-              borderColor: isDarkMode ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.15)",
+              backgroundColor: currentColors.cardSolid || (isDarkMode ? "#0F171F" : "#ffffff"),
+              borderColor: currentColors.border,
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -760,8 +756,8 @@ export default function DesignArcSlider({
                       key={idx}
                       className="px-3 py-1 text-xs font-semibold rounded-lg border"
                       style={{
-                        backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.6)" : "rgba(241, 245, 249, 0.8)",
-                        borderColor: isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                        backgroundColor: currentColors.subtleBg,
+                        borderColor: currentColors.border,
                         color: currentColors.text.primary,
                       }}
                     >

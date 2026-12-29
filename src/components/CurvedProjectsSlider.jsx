@@ -299,8 +299,8 @@ export default function CurvedProjectsSlider({
         }`}
         style={{
           background: isDarkMode
-            ? "radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, rgba(59, 130, 246, 0.2) 60%, transparent 80%)"
-            : "radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, rgba(59, 130, 246, 0.12) 60%, transparent 80%)",
+            ? "radial-gradient(circle, rgba(71, 122, 153, 0.24) 0%, rgba(152, 189, 212, 0.10) 60%, transparent 80%)"
+            : "radial-gradient(circle, rgba(31, 58, 77, 0.11) 0%, rgba(92, 128, 153, 0.07) 60%, transparent 80%)",
         }}
       />
 
@@ -308,11 +308,10 @@ export default function CurvedProjectsSlider({
         {/* Clean Header */}
         <div className="text-center mb-8 sm:mb-12">
           <div
-            className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-3 transition-transform duration-300 hover:scale-105"
+            className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-3 border transition-transform duration-300 hover:scale-105"
             style={{
-              backgroundColor: isDarkMode
-                ? "rgba(59, 130, 246, 0.12)"
-                : "rgba(37, 99, 235, 0.08)",
+              backgroundColor: currentColors.badgeBg,
+              borderColor: currentColors.badgeBorder,
               color: currentColors.text.accent,
             }}
           >
@@ -341,19 +340,19 @@ export default function CurvedProjectsSlider({
             <div
               className="relative inline-grid grid-cols-2 p-1 rounded-xl border backdrop-blur-md shadow-sm"
               style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(30, 41, 59, 0.7)"
-                  : "rgba(241, 245, 249, 0.9)",
+                backgroundColor: currentColors.subtleBg || (isDarkMode
+                  ? "rgba(22, 34, 46, 0.65)"
+                  : "rgba(235, 241, 245, 0.85)"),
                 borderColor: currentColors.border || (isDarkMode
-                  ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(0, 0, 0, 0.08)"),
+                  ? "rgba(152, 189, 212, 0.18)"
+                  : "rgba(31, 58, 77, 0.15)"),
               }}
             >
               {/* Animated Sliding Background Pill */}
               <div
                 className="absolute top-1 bottom-1 rounded-lg shadow-md transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                 style={{
-                  background: currentColors.gradient?.primary || "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                  background: currentColors.gradient?.primary || "linear-gradient(135deg, #1F3A4D 0%, #132634 100%)",
                   left: activeTab === "website" ? "4px" : "calc(50% + 2px)",
                   width: "calc(50% - 6px)",
                 }}
@@ -361,13 +360,13 @@ export default function CurvedProjectsSlider({
 
               <button
                 onClick={() => setActiveTab("website")}
-                className={`relative z-10 h-9 flex items-center justify-center gap-2 px-5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${
-                  activeTab === "website"
-                    ? "text-white"
-                    : isDarkMode
-                    ? "text-slate-400 hover:text-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
+                className="relative z-10 h-9 flex items-center justify-center gap-2 px-5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200"
+                style={{
+                  color:
+                    activeTab === "website"
+                      ? currentColors.text?.onPrimary || "#F6F8FA"
+                      : currentColors.text?.secondary,
+                }}
               >
                 <Globe size={14} />
                 <span>Website</span>
@@ -375,13 +374,13 @@ export default function CurvedProjectsSlider({
 
               <button
                 onClick={() => setActiveTab("design")}
-                className={`relative z-10 h-9 flex items-center justify-center gap-2 px-5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${
-                  activeTab === "design"
-                    ? "text-white"
-                    : isDarkMode
-                    ? "text-slate-400 hover:text-slate-200"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
+                className="relative z-10 h-9 flex items-center justify-center gap-2 px-5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200"
+                style={{
+                  color:
+                    activeTab === "design"
+                      ? currentColors.text?.onPrimary || "#F6F8FA"
+                      : currentColors.text?.secondary,
+                }}
               >
                 <Palette size={14} />
                 <span>{language === "en" ? "Design" : "Desain"}</span>
@@ -468,21 +467,21 @@ export default function CurvedProjectsSlider({
                         transform: `translate3d(${x}px, 0px, ${z}px) rotateY(${rotY}deg)`,
                         opacity,
                         zIndex: Math.round(z + 500),
-                        backgroundColor: isDarkMode ? "#0f172a" : "#ffffff",
+                        backgroundColor: isDarkMode ? "#0F171F" : "#ffffff",
                         borderColor: isDarkMode
                           ? isCenter
-                            ? "rgba(99, 102, 241, 0.45)"
-                            : "rgba(255, 255, 255, 0.1)"
+                            ? "rgba(152, 189, 212, 0.42)"
+                            : "rgba(152, 189, 212, 0.14)"
                           : isCenter
-                          ? "rgba(59, 130, 246, 0.4)"
-                          : "rgba(0, 0, 0, 0.08)",
+                          ? "rgba(31, 58, 77, 0.35)"
+                          : "rgba(31, 58, 77, 0.12)",
                         boxShadow: isDarkMode
                           ? isCenter
-                            ? "0 25px 60px -10px rgba(0, 0, 0, 0.8), 0 0 35px rgba(99, 102, 241, 0.2)"
+                            ? "0 25px 60px -10px rgba(0, 0, 0, 0.8), 0 0 35px rgba(152, 189, 212, 0.16)"
                             : "0 20px 45px -10px rgba(0, 0, 0, 0.6)"
                           : isCenter
-                          ? "0 25px 50px -12px rgba(0, 0, 0, 0.18), 0 0 25px rgba(59, 130, 246, 0.12)"
-                          : "0 15px 35px -10px rgba(0, 0, 0, 0.08)",
+                          ? "0 25px 50px -12px rgba(15, 24, 32, 0.18), 0 0 25px rgba(31, 58, 77, 0.10)"
+                          : "0 15px 35px -10px rgba(15, 24, 32, 0.08)",
                         // When auto-drifting or dragging, transform transition is none for zero jitter
                         // When snapping / clicking nav, smooth cubic-bezier transition is applied
                         transition: isNavigating
@@ -494,24 +493,24 @@ export default function CurvedProjectsSlider({
                       <div
                         className="h-6 sm:h-7 px-3 flex items-center justify-center border-b flex-shrink-0 select-none relative"
                         style={{
-                          backgroundColor: isDarkMode ? "#1e293b" : "#f8fafc",
+                          backgroundColor: isDarkMode ? "#15202B" : "#F5F8FA",
                           borderColor: isDarkMode
-                            ? "rgba(255, 255, 255, 0.08)"
-                            : "rgba(0, 0, 0, 0.06)",
+                            ? "rgba(152, 189, 212, 0.12)"
+                            : "rgba(31, 58, 77, 0.08)",
                         }}
                       >
                         {/* Centered minimalist URL pill */}
                         <div
                           className="flex items-center gap-1.5 px-3 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono tracking-tight max-w-[220px] sm:max-w-[280px] truncate border"
                           style={{
-                            backgroundColor: isDarkMode ? "rgba(15, 23, 42, 0.6)" : "#ffffff",
+                            backgroundColor: isDarkMode ? "rgba(8, 12, 16, 0.65)" : "#ffffff",
                             borderColor: isDarkMode
-                              ? "rgba(255, 255, 255, 0.08)"
-                              : "rgba(0, 0, 0, 0.06)",
-                            color: isDarkMode ? "#94a3b8" : "#64748b",
+                              ? "rgba(152, 189, 212, 0.12)"
+                              : "rgba(31, 58, 77, 0.10)",
+                            color: currentColors.text.secondary,
                           }}
                         >
-                          <Globe size={11} className="opacity-60 flex-shrink-0 text-blue-500" />
+                          <Globe size={11} className="opacity-75 flex-shrink-0" style={{ color: currentColors.text.accent }} />
                           <span className="truncate">{slide.domain}</span>
                         </div>
                       </div>
@@ -526,14 +525,18 @@ export default function CurvedProjectsSlider({
                         />
 
                         {/* Clean Subtle Action Pill on Hover */}
-                        <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2.5 pointer-events-auto">
+                        <div className="absolute inset-0 bg-[#080C10]/45 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2.5 pointer-events-auto">
                           {slide.project.liveUrl && (
                             <a
                               href={slide.project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md transition-all duration-200 hover:scale-105 active:scale-95 translate-y-2 group-hover:translate-y-0"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-md transition-all duration-200 hover:scale-105 active:scale-95 translate-y-2 group-hover:translate-y-0"
+                              style={{
+                                background: currentColors.gradient?.primary,
+                                color: currentColors.text?.onPrimary,
+                              }}
                             >
                               <ExternalLink size={12} />
                               <span>{t("projects.liveDemo")}</span>
@@ -565,12 +568,8 @@ export default function CurvedProjectsSlider({
                 aria-label="Previous Project"
                 className="absolute left-2 sm:left-4 z-30 p-2.5 sm:p-3 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-lg group"
                 style={{
-                  backgroundColor: isDarkMode
-                    ? "rgba(15, 23, 42, 0.8)"
-                    : "rgba(255, 255, 255, 0.9)",
-                  borderColor: isDarkMode
-                    ? "rgba(255, 255, 255, 0.15)"
-                    : "rgba(0, 0, 0, 0.1)",
+                  backgroundColor: currentColors.card,
+                  borderColor: currentColors.border,
                   color: currentColors.text.primary,
                 }}
               >
@@ -585,12 +584,8 @@ export default function CurvedProjectsSlider({
                 aria-label="Next Project"
                 className="absolute right-2 sm:right-4 z-30 p-2.5 sm:p-3 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-lg group"
                 style={{
-                  backgroundColor: isDarkMode
-                    ? "rgba(15, 23, 42, 0.8)"
-                    : "rgba(255, 255, 255, 0.9)",
-                  borderColor: isDarkMode
-                    ? "rgba(255, 255, 255, 0.15)"
-                    : "rgba(0, 0, 0, 0.1)",
+                  backgroundColor: currentColors.card,
+                  borderColor: currentColors.border,
                   color: currentColors.text.primary,
                 }}
               >
@@ -607,8 +602,12 @@ export default function CurvedProjectsSlider({
                   aria-label={`Slide ${i + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                     i === activeSlideIndex
-                      ? "w-8 bg-blue-600 shadow-md shadow-blue-500/40"
-                      : "w-2 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 hover:w-3"
+                      ? isDarkMode
+                        ? "w-8 bg-[#98BDD4] shadow-md shadow-[#98BDD4]/30"
+                        : "w-8 bg-[#1F3A4D] shadow-md shadow-[#1F3A4D]/25"
+                      : isDarkMode
+                      ? "w-2 bg-white/20 hover:bg-white/35 hover:w-3"
+                      : "w-2 bg-slate-300 hover:bg-slate-400 hover:w-3"
                   }`}
                 />
               ))}
@@ -629,7 +628,7 @@ export default function CurvedProjectsSlider({
 
                 <h3
                   onClick={() => onSelectProject(activeSlide.project)}
-                  className="text-xl sm:text-2xl font-extrabold hover:text-blue-500 cursor-pointer transition-colors leading-tight mb-3"
+                  className="text-xl sm:text-2xl font-extrabold hover:opacity-80 cursor-pointer transition-opacity leading-tight mb-3"
                   style={{ color: currentColors.text.primary }}
                 >
                   {activeSlide.title}
@@ -642,10 +641,8 @@ export default function CurvedProjectsSlider({
                       key={idx}
                       className="px-2.5 py-0.5 text-[11px] sm:text-xs font-medium rounded-md border"
                       style={{
-                        backgroundColor: isDarkMode ? "rgba(30, 41, 59, 0.6)" : "rgba(241, 245, 249, 0.8)",
-                        borderColor: isDarkMode
-                          ? "rgba(255, 255, 255, 0.08)"
-                          : "rgba(0, 0, 0, 0.08)",
+                        backgroundColor: currentColors.subtleBg,
+                        borderColor: currentColors.border,
                         color: currentColors.text.secondary,
                       }}
                     >
@@ -664,7 +661,7 @@ export default function CurvedProjectsSlider({
                       className="h-10 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:opacity-95 hover:scale-[1.03] active:scale-95"
                       style={{
                         background: currentColors.gradient.primary,
-                        color: "white",
+                        color: currentColors.text.onPrimary,
                       }}
                     >
                       <ExternalLink size={14} />

@@ -50,6 +50,7 @@ import Skills from "./components/Skills";
 import CurvedProjectsSlider from "./components/CurvedProjectsSlider";
 import ConfettiSubmitButton from "./components/ConfettiSubmitButton";
 import ExperienceCardDeck from "./components/ExperienceCardDeck";
+import PetrolSatinBackground from "./components/PetrolSatinBackground";
 import certBSN from "./assets/certificates/sertifikat BSN.jpg";
 import certCisco from "./assets/certificates/Cisco CyberSecurity.jpg";
 import certIBMData from "./assets/certificates/IBM Data Analysis With Python Sertifikat _ Cognitive Class.jpg";
@@ -339,34 +340,44 @@ export default function Portfolio() {
   };
 
 
-  // Black and Gold Elegance Palette (User-Requested Color Scheme)
+  // Prussian Petrol & Brushed Platinum Luxury Palette
   const colors = {
     dark: {
-      bg: "#000000", // Pure Onyx Black
-      card: "#14213D", // Deep Royal Navy Blue
-      border: "rgba(252, 163, 17, 0.25)", // Subtle Amber Gold Border
+      bg: "#080C10", // Deep Carbon Slate
+      card: "rgba(15, 23, 31, 0.66)", // Frosted Petrol Slate
+      cardSolid: "#0F171F", // Solid Petrol Slate for Modals
+      border: "rgba(152, 189, 212, 0.18)", // Brushed Platinum Hairline
+      badgeBg: "rgba(152, 189, 212, 0.11)",
+      badgeBorder: "rgba(152, 189, 212, 0.24)",
+      subtleBg: "rgba(22, 34, 46, 0.65)",
       text: {
-        primary: "#FFFFFF", // Crisp Pure White
-        secondary: "#E5E5E5", // Light Platinum Gray
-        accent: "#FCA311", // Warm Golden Amber
+        primary: "#F1F5F8", // Crisp Platinum White
+        secondary: "#94A6B4", // Cool Pewter Slate
+        accent: "#98BDD4", // Satin Steel Blue
+        onPrimary: "#0A1015", // Deep Carbon Ink on Platinum CTA
       },
       gradient: {
-        primary: "linear-gradient(135deg, #FCA311 0%, #E85D04 100%)", // Gold to Amber Gradient
-        secondary: "linear-gradient(135deg, #14213D 0%, #000000 100%)", // Royal Navy to Onyx
+        primary: "linear-gradient(135deg, #E2ECF2 0%, #B8CCD9 100%)", // Brushed Platinum
+        secondary: "linear-gradient(135deg, #0F171F 0%, #080C10 100%)",
       },
     },
     light: {
-      bg: "#FAF9F5", // Warm Luxury Off-White Alabaster
-      card: "#FFFFFF", // Crisp White Surfaces
-      border: "rgba(217, 119, 6, 0.22)", // Amber Gold Border
+      bg: "#F5F8FA", // Porcelain Mist
+      card: "rgba(255, 255, 255, 0.80)", // Frosted Porcelain White
+      cardSolid: "#FFFFFF", // Crisp Porcelain for Modals
+      border: "rgba(31, 58, 77, 0.15)", // Prussian Ink Hairline
+      badgeBg: "rgba(31, 58, 77, 0.08)",
+      badgeBorder: "rgba(31, 58, 77, 0.18)",
+      subtleBg: "rgba(235, 241, 245, 0.85)",
       text: {
-        primary: "#14213D", // Deep Royal Navy (Sharp High Contrast)
-        secondary: "#475569", // Slate Gray
-        accent: "#D97706", // Rich Amber Gold
+        primary: "#0F1820", // Deep Carbon Ink
+        secondary: "#4B5E6D", // Muted Petrol Gray
+        accent: "#1F3A4D", // Prussian Fountain-Pen Ink
+        onPrimary: "#F6F8FA", // Crisp Porcelain on Prussian CTA
       },
       gradient: {
-        primary: "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)", // Golden Amber Gradient
-        secondary: "linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%)",
+        primary: "linear-gradient(135deg, #1F3A4D 0%, #132634 100%)", // Prussian Petrol Ink
+        secondary: "linear-gradient(135deg, #FFFFFF 0%, #EBF0F3 100%)",
       },
     },
   };
@@ -400,12 +411,14 @@ export default function Portfolio() {
 
   return (
     <div
-      className="min-h-screen overflow-hidden transition-colors duration-300"
+      className="relative min-h-screen overflow-hidden transition-colors duration-300"
       style={{
-        backgroundColor: currentColors.bg,
+        backgroundColor: "transparent",
         color: currentColors.text.primary,
       }}
     >
+      {/* 0. GLOBAL ANIMATED BACKGROUND: PRUSSIAN PETROL SATIN MIST & MICRO-STARDUST */}
+      <PetrolSatinBackground isDarkMode={isDarkMode} />
 
       {/* 1. FIXED UI ELEMENTS - PERSISTENT ON SCROLL */}
       <div className={`fixed inset-0 z-50 pointer-events-none transition-opacity duration-1000 ${!isLoading ? 'opacity-100' : 'opacity-0'}`}>
@@ -417,8 +430,8 @@ export default function Portfolio() {
             width: `${scrollProgress}%`,
             background: currentColors.gradient.primary,
             boxShadow: isDarkMode 
-              ? '0 0 10px rgba(59, 130, 246, 0.5)' 
-              : '0 0 10px rgba(37, 99, 235, 0.3)',
+              ? '0 0 10px rgba(152, 189, 212, 0.45)' 
+              : '0 0 10px rgba(31, 58, 77, 0.25)',
           }}
         ></div>
 
@@ -435,22 +448,13 @@ export default function Portfolio() {
             style={{
               backgroundColor: isScrolled
                 ? isDarkMode
-                  ? "rgba(10, 15, 29, 0.88)"
-                  : "rgba(255, 255, 255, 0.92)"
+                  ? "rgba(11, 17, 24, 0.82)"
+                  : "rgba(255, 255, 255, 0.86)"
                 : "transparent",
               borderColor: currentColors.border,
             }}
           >
             <div className="flex items-center justify-between gap-2 h-12 sm:h-14 max-w-6xl mx-auto">
-              {/* Mobile Brand Title */}
-              <button
-                onClick={() => scrollToSection("home")}
-                className="lg:hidden text-sm sm:text-base font-extrabold tracking-tight"
-                style={{ color: currentColors.text.primary }}
-              >
-                Aji Mukti <span style={{ color: currentColors.text.accent }}>L.</span>
-              </button>
-
               {/* Desktop Navigation */}
               <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
                 {[
@@ -477,12 +481,10 @@ export default function Portfolio() {
                           ? currentColors.text.accent
                           : currentColors.text.primary,
                         backgroundColor: isActive
-                          ? isDarkMode
-                            ? "rgba(252, 163, 17, 0.15)"
-                            : "rgba(217, 119, 6, 0.12)"
+                          ? currentColors.badgeBg
                           : "transparent",
                         border: isActive
-                          ? `1px solid ${isDarkMode ? "rgba(252, 163, 17, 0.3)" : "rgba(217, 119, 6, 0.24)"}`
+                          ? `1px solid ${currentColors.badgeBorder}`
                           : "1px solid transparent",
                       }}
                     >
@@ -503,7 +505,7 @@ export default function Portfolio() {
                   onClick={() => setLanguage(language === "en" ? "id" : "en")}
                   className="h-9 px-3 rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-1.5 border flex-shrink-0"
                   style={{
-                    backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
+                    backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(31, 58, 77, 0.04)",
                     color: currentColors.text.primary,
                     borderColor: currentColors.border,
                   }}
@@ -517,9 +519,9 @@ export default function Portfolio() {
                   onClick={() => setIsDarkMode(!isDarkMode)}
                   className="h-9 w-9 rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center border flex-shrink-0"
                   style={{
-                    backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
+                    backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(31, 58, 77, 0.04)",
                     borderColor: currentColors.border,
-                    color: isDarkMode ? "#fbbf24" : "#475569",
+                    color: currentColors.text.accent,
                   }}
                   aria-label="Toggle Theme"
                 >
@@ -531,7 +533,7 @@ export default function Portfolio() {
                   className="shimmer-effect h-9 px-3.5 xl:px-4 text-xs font-bold rounded-xl whitespace-nowrap transition-all duration-200 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-1.5 shadow-md flex-shrink-0"
                   style={{
                     background: currentColors.gradient.primary,
-                    color: "white",
+                    color: currentColors.text.onPrimary,
                   }}
                 >
                   <Download size={14} />
@@ -541,9 +543,9 @@ export default function Portfolio() {
 
               {/* Mobile Menu Button */}
               <button
-                className="lg:hidden h-10 w-10 rounded-xl inline-flex items-center justify-center transition-colors border flex-shrink-0"
+                className="lg:hidden ml-auto h-10 w-10 rounded-xl inline-flex items-center justify-center transition-colors border flex-shrink-0"
                 style={{
-                  backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
+                  backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(31, 58, 77, 0.04)",
                   borderColor: currentColors.border,
                   color: currentColors.text.primary
                 }}
@@ -560,7 +562,7 @@ export default function Portfolio() {
             <div
               className="lg:hidden mt-2 mx-auto w-[95%] rounded-2xl border backdrop-blur-3xl overflow-hidden shadow-2xl"
               style={{
-                backgroundColor: isDarkMode ? "rgba(15, 23, 42, 0.95)" : "rgba(255, 255, 255, 0.95)",
+                backgroundColor: isDarkMode ? "rgba(11, 17, 24, 0.96)" : "rgba(255, 255, 255, 0.96)",
                 borderColor: currentColors.border,
               }}
             >
@@ -583,7 +585,7 @@ export default function Portfolio() {
                       className="block w-full text-left px-4 py-3 rounded-xl text-sm font-bold transition-all"
                       style={{
                         color: activeSection === sectionId ? currentColors.text.accent : currentColors.text.primary,
-                        backgroundColor: activeSection === sectionId ? (isDarkMode ? "rgba(99, 102, 241, 0.1)" : "rgba(79, 70, 229, 0.05)") : "transparent",
+                        backgroundColor: activeSection === sectionId ? currentColors.badgeBg : "transparent",
                       }}
                     >
                       {t(`nav.${sectionId}`)}
@@ -615,7 +617,7 @@ export default function Portfolio() {
                     className="shimmer-effect h-11 w-full px-4 rounded-xl text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-md"
                     style={{
                       background: currentColors.gradient.primary,
-                      color: "white",
+                      color: currentColors.text.onPrimary,
                     }}
                   >
                     <Download size={16} />
@@ -639,10 +641,10 @@ export default function Portfolio() {
           }`}
           style={{
             background: currentColors.gradient.primary,
-            color: "white",
+            color: currentColors.text.onPrimary,
             boxShadow: isDarkMode
-              ? '0 10px 25px rgba(59, 130, 246, 0.4)'
-              : '0 10px 25px rgba(37, 99, 235, 0.3)',
+              ? '0 10px 25px rgba(152, 189, 212, 0.24)'
+              : '0 10px 25px rgba(31, 58, 77, 0.28)',
           }}
           aria-label="Back to top"
         >
@@ -651,21 +653,21 @@ export default function Portfolio() {
       </div>
 
       {/* 2. SCROLLABLE CONTENT WITH REVEAL ANIMATION */}
-      <div className={`${!isLoading ? 'animate-reveal-content opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <div className={`relative z-10 ${!isLoading ? 'animate-reveal-content opacity-100' : 'opacity-0 pointer-events-none'}`}>
 
       {/* Hero Section - Inspired by Pinterest Reference */}
       <section
         id="home"
-        className="scroll-mt-24 relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+        className="scroll-mt-24 relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8"
       >
-        {/* Background Ambient Glows */}
+        {/* Background Ambient Glows (Seamless Multi-Stop Radial Gradients — Zero Rectangular Filter Bounds) */}
         <div
-          className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[130px] pointer-events-none"
-          style={{ backgroundColor: isDarkMode ? "rgba(252, 163, 17, 0.15)" : "rgba(245, 158, 11, 0.18)" }}
-        />
-        <div
-          className="absolute top-1/2 right-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[140px] pointer-events-none"
-          style={{ backgroundColor: isDarkMode ? "rgba(20, 33, 61, 0.8)" : "rgba(217, 119, 6, 0.12)" }}
+          className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[38rem] pointer-events-none"
+          style={{
+            background: isDarkMode
+              ? "radial-gradient(circle, rgba(68, 118, 150, 0.14) 0%, rgba(68, 118, 150, 0.06) 38%, rgba(68, 118, 150, 0.015) 64%, rgba(68, 118, 150, 0) 78%)"
+              : "radial-gradient(circle, rgba(31, 58, 77, 0.07) 0%, rgba(31, 58, 77, 0.03) 38%, rgba(31, 58, 77, 0.008) 64%, rgba(31, 58, 77, 0) 78%)",
+          }}
         />
 
         <div className="relative z-10 max-w-6xl mx-auto w-full">
@@ -689,8 +691,8 @@ export default function Portfolio() {
                   className="text-transparent bg-clip-text"
                   style={{
                     backgroundImage: isDarkMode
-                      ? "linear-gradient(135deg, #FCA311 0%, #FFB703 50%, #E5E5E5 100%)"
-                      : "linear-gradient(135deg, #D97706 0%, #F59E0B 50%, #14213D 100%)",
+                      ? "linear-gradient(135deg, #FFFFFF 0%, #B8D0E0 52%, #6E9AB5 100%)"
+                      : "linear-gradient(135deg, #1F3A4D 0%, #3B698A 52%, #0F1820 100%)",
                   }}
                 >
                   Laksono
@@ -719,8 +721,11 @@ export default function Portfolio() {
               <div className="flex flex-wrap gap-3.5 justify-center lg:justify-start mb-10">
                 <button
                   onClick={(e) => { createRipple(e); scrollToSection("projects"); }}
-                  className="relative overflow-hidden h-12 px-7 rounded-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 hover:shadow-[0_8px_25px_rgba(245,158,11,0.35)] inline-flex items-center justify-center gap-2 text-sm sm:text-base text-white shadow-lg"
-                  style={{ background: currentColors.gradient.primary }}
+                  className="relative overflow-hidden h-12 px-7 rounded-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 hover:shadow-[0_8px_25px_rgba(31,58,77,0.28)] inline-flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg"
+                  style={{
+                    background: currentColors.gradient.primary,
+                    color: currentColors.text.onPrimary,
+                  }}
                 >
                   <span>{t('hero.viewProjects')}</span>
                   <ArrowUpRight size={18} />
@@ -732,7 +737,7 @@ export default function Portfolio() {
                   style={{
                     borderColor: currentColors.border,
                     color: currentColors.text.primary,
-                    backgroundColor: isDarkMode ? "rgba(20, 33, 61, 0.5)" : "rgba(255, 255, 255, 0.9)",
+                    backgroundColor: currentColors.card,
                   }}
                 >
                   <span>{t('hero.getInTouch')}</span>
@@ -753,9 +758,9 @@ export default function Portfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="w-11 h-11 rounded-xl flex items-center justify-center border transition-all duration-300 hover:scale-110 shadow-sm"
+                    className="w-11 h-11 rounded-xl flex items-center justify-center border backdrop-blur-md transition-all duration-300 hover:scale-110 shadow-sm"
                     style={{
-                      backgroundColor: isDarkMode ? "rgba(20, 33, 61, 0.5)" : "rgba(255, 255, 255, 0.9)",
+                      backgroundColor: currentColors.card,
                       borderColor: currentColors.border,
                       color: currentColors.text.primary,
                     }}
@@ -770,22 +775,28 @@ export default function Portfolio() {
             <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end items-center">
               <div className="relative w-full max-w-md flex justify-center items-center">
                 
-                {/* Dual Color Studio Backdrop Glows */}
-                <div className="absolute top-1/4 right-1/4 w-72 h-72 rounded-full bg-[#FCA311]/25 blur-[110px] pointer-events-none" />
-                <div className="absolute bottom-5 left-5 w-80 h-80 rounded-full bg-[#14213D]/90 blur-[120px] pointer-events-none animate-pulse-slow" />
-
-                {/* Direct Half-Body Cutout Portrait */}
+                {/* Seamless Radial Studio Halo (Tapers smoothly to 0 well before container edges — zero box clipping) */}
                 <div
-                  className="relative z-10 w-64 h-[22rem] sm:w-80 sm:h-[26rem] lg:w-[24rem] lg:h-[29rem] flex items-end justify-center transition-transform duration-500"
+                  className="absolute -inset-16 sm:-inset-24 pointer-events-none"
                   style={{
-                    maskImage: "linear-gradient(to bottom, black 85%, transparent 100%)",
-                    WebkitMaskImage: "linear-gradient(to bottom, black 85%, transparent 100%)",
+                    background: isDarkMode
+                      ? "radial-gradient(50% 50% at 50% 46%, rgba(110, 154, 181, 0.22) 0%, rgba(68, 118, 150, 0.11) 34%, rgba(31, 58, 77, 0.035) 58%, rgba(15, 23, 31, 0) 76%)"
+                      : "radial-gradient(50% 50% at 50% 46%, rgba(31, 58, 77, 0.11) 0%, rgba(110, 154, 181, 0.055) 36%, rgba(110, 154, 181, 0.015) 60%, rgba(245, 248, 250, 0) 78%)",
                   }}
-                >
+                />
+
+                {/* Direct Half-Body Cutout Portrait with Smooth S-Curve Bottom Fade */}
+                <div className="relative z-10 w-64 h-[22rem] sm:w-80 sm:h-[26rem] lg:w-[24rem] lg:h-[29rem] flex items-end justify-center">
                   <img
                     src={profilePhotoNobg}
                     alt={professionalData.name}
-                    className="w-full h-full object-contain object-bottom filter drop-shadow-[0_20px_40px_rgba(252,163,17,0.3)] transition-transform duration-700 hover:scale-[1.03]"
+                    className="w-full h-full object-contain object-bottom transition-transform duration-700 hover:scale-[1.03]"
+                    style={{
+                      maskImage:
+                        "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.96) 65%, rgba(0,0,0,0.85) 72%, rgba(0,0,0,0.66) 79%, rgba(0,0,0,0.43) 86%, rgba(0,0,0,0.21) 92%, rgba(0,0,0,0.06) 96.5%, rgba(0,0,0,0) 100%)",
+                      WebkitMaskImage:
+                        "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0.96) 65%, rgba(0,0,0,0.85) 72%, rgba(0,0,0,0.66) 79%, rgba(0,0,0,0.43) 86%, rgba(0,0,0,0.21) 92%, rgba(0,0,0,0.06) 96.5%, rgba(0,0,0,0) 100%)",
+                    }}
                   />
                 </div>
 
@@ -804,11 +815,10 @@ export default function Portfolio() {
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <div
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4 border"
               style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(59, 130, 246, 0.1)"
-                  : "rgba(37, 99, 235, 0.1)",
+                backgroundColor: currentColors.badgeBg,
+                borderColor: currentColors.badgeBorder,
                 color: currentColors.text.accent,
               }}
             >
@@ -851,11 +861,10 @@ export default function Portfolio() {
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <div
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4 border"
               style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(59, 130, 246, 0.1)"
-                  : "rgba(37, 99, 235, 0.1)",
+                backgroundColor: currentColors.badgeBg,
+                borderColor: currentColors.badgeBorder,
                 color: currentColors.text.accent,
               }}
             >
@@ -879,19 +888,19 @@ export default function Portfolio() {
                 className="group relative p-1 rounded-3xl transition-all duration-500 hover:scale-[1.03] cursor-pointer"
                 style={{
                   background: isDarkMode
-                    ? "linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%)"
-                    : "linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%)",
+                    ? "linear-gradient(135deg, rgba(152, 189, 212, 0.22) 0%, rgba(71, 122, 153, 0.12) 100%)"
+                    : "linear-gradient(135deg, rgba(31, 58, 77, 0.14) 0%, rgba(92, 128, 153, 0.08) 100%)",
                 }}
               >
                   <div
                     className="relative h-full p-6 rounded-[22px] overflow-hidden backdrop-blur-xl transition-all duration-500"
                     style={{
-                      backgroundColor: isDarkMode ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.95)",
-                      border: `1px solid ${isDarkMode ? "rgba(99, 102, 241, 0.2)" : "rgba(99, 102, 241, 0.1)"}`,
+                      backgroundColor: isDarkMode ? "rgba(15, 23, 31, 0.84)" : "rgba(255, 255, 255, 0.90)",
+                      border: `1px solid ${currentColors.border}`,
                     }}
                   >
                   {/* Decorative Background Elements */}
-                  <div className="absolute -right-10 -top-10 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-colors duration-500"></div>
+                  <div className="absolute -right-10 -top-10 w-32 h-32 bg-[#6E9AB5]/10 rounded-full blur-3xl group-hover:bg-[#6E9AB5]/20 transition-colors duration-500"></div>
 
                   <div className="flex flex-col h-full relative z-10">
                     <div className="mb-4 relative">
@@ -916,7 +925,7 @@ export default function Portfolio() {
 
                     <div className="flex-grow flex flex-col justify-between pt-2">
                       <div>
-                        <h3 className="text-base sm:text-lg font-bold leading-tight group-hover:text-blue-500 transition-colors mb-2" style={{ color: currentColors.text.primary }}>
+                        <h3 className="text-base sm:text-lg font-bold leading-tight group-hover:opacity-80 transition-opacity mb-2" style={{ color: currentColors.text.primary }}>
                           {cert.name[language]}
                         </h3>
                         
@@ -944,7 +953,7 @@ export default function Portfolio() {
                         </div>
 
                         {cert.credential ? (
-                          <div className="flex items-center gap-1.5 min-w-0 group-hover:text-blue-500 transition-colors">
+                          <div className="flex items-center gap-1.5 min-w-0 group-hover:opacity-80 transition-opacity">
                             <span className="text-xs font-semibold opacity-60 uppercase tracking-wider flex-shrink-0" style={{ color: currentColors.text.secondary }}>ID:</span>
                             <span
                               className="font-mono text-xs font-bold truncate max-w-[150px] sm:max-w-[175px]"
@@ -975,7 +984,7 @@ export default function Portfolio() {
                 onClick={() => setShowAllCertifications(!showAllCertifications)}
                 className="group h-12 px-7 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2.5 transition-all duration-300 hover:scale-[1.03] active:scale-95 border shadow-md backdrop-blur-md"
                 style={{
-                  backgroundColor: isDarkMode ? "rgba(20, 33, 61, 0.8)" : "rgba(255, 255, 255, 0.95)",
+                  backgroundColor: currentColors.card,
                   borderColor: currentColors.border,
                   color: currentColors.text.primary,
                 }}
@@ -1010,11 +1019,10 @@ export default function Portfolio() {
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <div
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4 border"
               style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(59, 130, 246, 0.1)"
-                  : "rgba(37, 99, 235, 0.1)",
+                backgroundColor: currentColors.badgeBg,
+                borderColor: currentColors.badgeBorder,
                 color: currentColors.text.accent,
               }}
             >
@@ -1030,18 +1038,18 @@ export default function Portfolio() {
             {educationData.map((edu) => (
               <div key={edu.id} className="relative mb-8 sm:mb-10 w-full">
                 <div
-                  className="p-6 sm:p-8 lg:p-9 rounded-2xl sm:rounded-3xl border transition-all duration-300 hover:shadow-2xl group"
+                  className="p-6 sm:p-8 lg:p-9 rounded-2xl sm:rounded-3xl border backdrop-blur-md transition-all duration-300 hover:shadow-2xl group"
                   style={{
                     backgroundColor: currentColors.card,
                     borderColor: currentColors.border,
                     boxShadow: isDarkMode
-                      ? "0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
-                      : "0 10px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                      ? "0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06)"
+                      : "0 10px 30px rgba(15, 24, 32, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
                   }}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-black/5 dark:border-white/10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b" style={{ borderColor: currentColors.border }}>
                     <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-2 flex items-center justify-center flex-shrink-0 bg-white shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-transform duration-300 group-hover:scale-105">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-2 flex items-center justify-center flex-shrink-0 bg-white shadow-md border border-slate-200/80 transition-transform duration-300 group-hover:scale-105">
                         {edu.logo ? (
                           <img
                             src={edu.logo}
@@ -1063,14 +1071,17 @@ export default function Portfolio() {
                         >
                           {edu.degree[language]}
                         </h3>
-                        <p className="font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400 mt-0.5">
+                        <p
+                          className="font-bold text-sm sm:text-base mt-0.5"
+                          style={{ color: currentColors.text.accent }}
+                        >
                           {edu.institution} — {edu.faculty[language]}
                         </p>
                         <div
                           className="flex items-center gap-1.5 text-xs sm:text-sm mt-1.5 opacity-80"
                           style={{ color: currentColors.text.secondary }}
                         >
-                          <MapPin size={14} className="text-rose-500 flex-shrink-0" />
+                          <MapPin size={14} className="flex-shrink-0" style={{ color: currentColors.text.accent }} />
                           <span>{edu.location}</span>
                         </div>
                       </div>
@@ -1079,12 +1090,8 @@ export default function Portfolio() {
                     <div
                       className="self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm border shadow-sm flex-shrink-0"
                       style={{
-                        backgroundColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.12)"
-                          : "rgba(37, 99, 235, 0.08)",
-                        borderColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.25)"
-                          : "rgba(37, 99, 235, 0.2)",
+                        backgroundColor: currentColors.badgeBg,
+                        borderColor: currentColors.badgeBorder,
                         color: currentColors.text.accent,
                       }}
                     >
@@ -1097,7 +1104,7 @@ export default function Portfolio() {
                     <ul className="space-y-3">
                       {edu.highlights[language].map((item, idx) => (
                         <li key={idx} className="flex items-start gap-3 text-sm sm:text-base">
-                          <ChevronRight size={18} className="flex-shrink-0 mt-0.5 text-blue-500" />
+                          <ChevronRight size={18} className="flex-shrink-0 mt-0.5" style={{ color: currentColors.text.accent }} />
                           <span style={{ color: currentColors.text.secondary }} className="leading-relaxed">
                             {item}
                           </span>
@@ -1112,12 +1119,8 @@ export default function Portfolio() {
                             key={cIdx}
                             className="px-3 py-1 text-xs font-semibold rounded-lg border shadow-xs"
                             style={{
-                              backgroundColor: isDarkMode
-                                ? "rgba(30, 41, 59, 0.6)"
-                                : "rgba(241, 245, 249, 0.8)",
-                              borderColor: isDarkMode
-                                ? "rgba(255, 255, 255, 0.08)"
-                                : "rgba(0, 0, 0, 0.08)",
+                              backgroundColor: currentColors.subtleBg,
+                              borderColor: currentColors.border,
                               color: currentColors.text.secondary,
                             }}
                           >
@@ -1142,11 +1145,10 @@ export default function Portfolio() {
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <div
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4 border"
               style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(59, 130, 246, 0.1)"
-                  : "rgba(37, 99, 235, 0.1)",
+                backgroundColor: currentColors.badgeBg,
+                borderColor: currentColors.badgeBorder,
                 color: currentColors.text.accent,
               }}
             >
@@ -1165,21 +1167,21 @@ export default function Portfolio() {
                 className="relative mb-8 sm:mb-12 w-full"
               >
                 <div
-                  className="p-6 sm:p-8 lg:p-9 rounded-2xl sm:rounded-3xl border transition-all duration-300 hover:shadow-2xl group"
+                  className="p-6 sm:p-8 lg:p-9 rounded-2xl sm:rounded-3xl border backdrop-blur-md transition-all duration-300 hover:shadow-2xl group"
                   style={{
                     backgroundColor: currentColors.card,
                     borderColor: currentColors.border,
                     boxShadow: isDarkMode
-                      ? "0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
-                      : "0 10px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                      ? "0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06)"
+                      : "0 10px 30px rgba(15, 24, 32, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
                   }}
                 >
                   {/* Card Header: Official Logo + Title + Organization + Period */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-black/5 dark:border-white/10">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b" style={{ borderColor: currentColors.border }}>
                     <div className="flex items-center gap-4">
                       {/* Logo Pemerintah Kota Bekasi */}
                       {exp.logo && (
-                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-1.5 flex items-center justify-center flex-shrink-0 bg-white shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-transform duration-300 group-hover:scale-105">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-1.5 flex items-center justify-center flex-shrink-0 bg-white shadow-md border border-slate-200/80 transition-transform duration-300 group-hover:scale-105">
                           <img
                             src={exp.logo}
                             alt={exp.company}
@@ -1195,14 +1197,17 @@ export default function Portfolio() {
                         >
                           {exp.position[language]}
                         </h3>
-                        <p className="font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400 mt-0.5">
+                        <p
+                          className="font-bold text-sm sm:text-base mt-0.5"
+                          style={{ color: currentColors.text.accent }}
+                        >
                           {exp.company}
                         </p>
                         <div
                           className="flex items-center gap-1.5 text-xs sm:text-sm mt-1.5 opacity-80"
                           style={{ color: currentColors.text.secondary }}
                         >
-                          <MapPin size={14} className="text-rose-500 flex-shrink-0" />
+                          <MapPin size={14} className="flex-shrink-0" style={{ color: currentColors.text.accent }} />
                           <span>{exp.location}</span>
                         </div>
                       </div>
@@ -1212,12 +1217,8 @@ export default function Portfolio() {
                     <div
                       className="self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm border shadow-sm flex-shrink-0"
                       style={{
-                        backgroundColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.12)"
-                          : "rgba(37, 99, 235, 0.08)",
-                        borderColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.25)"
-                          : "rgba(37, 99, 235, 0.2)",
+                        backgroundColor: currentColors.badgeBg,
+                        borderColor: currentColors.badgeBorder,
                         color: currentColors.text.accent,
                       }}
                     >
@@ -1244,7 +1245,8 @@ export default function Portfolio() {
                             <li key={aIdx} className="flex items-start gap-3 text-sm sm:text-base">
                               <ChevronRight
                                 size={18}
-                                className="flex-shrink-0 mt-0.5 text-blue-500"
+                                className="flex-shrink-0 mt-0.5"
+                                style={{ color: currentColors.text.accent }}
                               />
                               <span
                                 style={{ color: currentColors.text.secondary }}
@@ -1266,12 +1268,8 @@ export default function Portfolio() {
                                 key={tIdx}
                                 className="px-3 py-1 text-xs font-semibold rounded-lg border shadow-xs"
                                 style={{
-                                  backgroundColor: isDarkMode
-                                    ? "rgba(30, 41, 59, 0.6)"
-                                    : "rgba(241, 245, 249, 0.8)",
-                                  borderColor: isDarkMode
-                                    ? "rgba(255, 255, 255, 0.08)"
-                                    : "rgba(0, 0, 0, 0.08)",
+                                  backgroundColor: currentColors.subtleBg,
+                                  borderColor: currentColors.border,
                                   color: currentColors.text.secondary,
                                 }}
                               >
@@ -1329,11 +1327,10 @@ export default function Portfolio() {
         <div className="relative z-10 max-w-4xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <div
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4 border"
               style={{
-                backgroundColor: isDarkMode
-                  ? "rgba(59, 130, 246, 0.1)"
-                  : "rgba(37, 99, 235, 0.1)",
+                backgroundColor: currentColors.badgeBg,
+                borderColor: currentColors.badgeBorder,
                 color: currentColors.text.accent,
               }}
             >
@@ -1368,11 +1365,10 @@ export default function Portfolio() {
                     className="flex items-center gap-3 sm:gap-4 group"
                   >
                     <div
-                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 flex-shrink-0"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center border transition-all duration-300 group-hover:scale-110 flex-shrink-0"
                       style={{
-                        backgroundColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.1)"
-                          : "rgba(37, 99, 235, 0.1)",
+                        backgroundColor: currentColors.badgeBg,
+                        borderColor: currentColors.badgeBorder,
                         color: currentColors.text.accent,
                       }}
                     >
@@ -1401,11 +1397,10 @@ export default function Portfolio() {
                     className="flex items-center gap-3 sm:gap-4 group"
                   >
                     <div
-                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 flex-shrink-0"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center border transition-all duration-300 group-hover:scale-110 flex-shrink-0"
                       style={{
-                        backgroundColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.1)"
-                          : "rgba(37, 99, 235, 0.1)",
+                        backgroundColor: currentColors.badgeBg,
+                        borderColor: currentColors.badgeBorder,
                         color: currentColors.text.accent,
                       }}
                     >
@@ -1429,11 +1424,10 @@ export default function Portfolio() {
 
                   <div className="flex items-center gap-3 sm:gap-4">
                     <div
-                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center flex-shrink-0"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center border flex-shrink-0"
                       style={{
-                        backgroundColor: isDarkMode
-                          ? "rgba(59, 130, 246, 0.1)"
-                          : "rgba(37, 99, 235, 0.1)",
+                        backgroundColor: currentColors.badgeBg,
+                        borderColor: currentColors.badgeBorder,
                         color: currentColors.text.accent,
                       }}
                     >
@@ -1522,12 +1516,11 @@ export default function Portfolio() {
                 className="flex items-center gap-3 sm:gap-4 group mt-4"
               >
                 <div
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 flex-shrink-0"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center border transition-all duration-300 group-hover:scale-110 flex-shrink-0"
                   style={{
-                    backgroundColor: isDarkMode
-                      ? "rgba(225, 48, 108, 0.15)"
-                      : "rgba(225, 48, 108, 0.1)",
-                    color: "#e1306c",
+                    backgroundColor: currentColors.badgeBg,
+                    borderColor: currentColors.badgeBorder,
+                    color: currentColors.text.accent,
                   }}
                 >
                   <Instagram size={18} />
@@ -1551,13 +1544,13 @@ export default function Portfolio() {
 
             {/* Contact Form - RESPONSIVE */}
             <div
-              className="p-6 sm:p-8 rounded-xl border"
+              className="p-6 sm:p-8 rounded-xl border backdrop-blur-md"
               style={{
                 backgroundColor: currentColors.card,
                 borderColor: currentColors.border,
                 boxShadow: isDarkMode
-                  ? "0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
-                  : "0 20px 40px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8)",
+                  ? "0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06)"
+                  : "0 20px 40px rgba(15, 24, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
               }}
             >
               <h3
@@ -1936,8 +1929,8 @@ export default function Portfolio() {
           <div
             className="relative w-full max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-2xl border transition-all duration-500 scale-in"
             style={{
-              backgroundColor: isDarkMode ? "#1e293b" : "#ffffff",
-              borderColor: isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)",
+              backgroundColor: currentColors.cardSolid,
+              borderColor: currentColors.border,
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -1974,7 +1967,7 @@ export default function Portfolio() {
             {/* Modal Content */}
             <div 
               className="w-full sm:w-1/2 p-6 sm:p-8 overflow-y-auto flex flex-col"
-              style={{ backgroundColor: currentColors.card }}
+              style={{ backgroundColor: currentColors.cardSolid }}
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
@@ -1982,7 +1975,7 @@ export default function Portfolio() {
                     className="text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block shadow-sm"
                     style={{
                       background: currentColors.gradient.primary,
-                      color: "white",
+                      color: currentColors.text.onPrimary,
                     }}
                   >
                     {selectedProject.client[language]}
@@ -2024,9 +2017,9 @@ export default function Portfolio() {
                     <div
                       className="p-4 rounded-xl text-sm font-medium"
                       style={{
-                        backgroundColor: isDarkMode ? "rgba(59, 130, 246, 0.1)" : "rgba(37, 99, 235, 0.1)",
+                        backgroundColor: currentColors.badgeBg,
                         color: currentColors.text.accent,
-                        border: `1px solid ${isDarkMode ? "rgba(59, 130, 246, 0.2)" : "rgba(37, 99, 235, 0.2)"}`,
+                        border: `1px solid ${currentColors.badgeBorder}`,
                       }}
                     >
                       🚀 {selectedProject.results[language]}
@@ -2064,7 +2057,7 @@ export default function Portfolio() {
                     className="flex-1 min-w-[140px] h-11 px-5 rounded-xl font-bold text-sm text-center transition-all duration-300 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 shadow-md"
                     style={{
                       background: currentColors.gradient.primary,
-                      color: "white",
+                      color: currentColors.text.onPrimary,
                     }}
                   >
                     <ExternalLink size={16} />
@@ -2103,16 +2096,22 @@ export default function Portfolio() {
           <div
             className="relative w-full max-w-xl rounded-[2.5rem] overflow-hidden shadow-2xl border transition-all duration-500 scale-in"
             style={{
-              backgroundColor: isDarkMode ? "#1e293b" : "#ffffff",
-              borderColor: isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(99, 102, 241, 0.2)",
+              backgroundColor: currentColors.cardSolid,
+              borderColor: currentColors.border,
             }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between border-b" style={{ borderColor: isDarkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)" }}>
+            <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between border-b" style={{ borderColor: currentColors.border }}>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
-                  <FileText className="text-white" size={24} />
+                <div
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg"
+                  style={{
+                    background: currentColors.gradient.primary,
+                    color: currentColors.text.onPrimary,
+                  }}
+                >
+                  <FileText size={24} />
                 </div>
                 <div>
                   <h3 className="text-xl sm:text-2xl font-black tracking-tighter" style={{ color: currentColors.text.primary }}>
@@ -2134,15 +2133,22 @@ export default function Portfolio() {
 
             <div className="relative z-10 p-6 sm:p-8">
               <div
-                className="p-8 rounded-[2rem] text-center border-2 border-dashed transition-all hover:border-indigo-500/50 group"
+                className="p-8 rounded-[2rem] text-center border-2 border-dashed transition-all group"
                 style={{
-                  backgroundColor: isDarkMode ? "rgba(2, 6, 23, 0.5)" : "rgba(248, 250, 252, 0.8)",
-                  borderColor: isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(99, 102, 241, 0.1)",
+                  backgroundColor: isDarkMode ? "rgba(8, 12, 16, 0.55)" : "rgba(245, 248, 250, 0.88)",
+                  borderColor: currentColors.border,
                 }}
               >
                 <div className="mb-6 relative inline-block">
-                   <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-indigo-500/10 to-purple-600/10 flex items-center justify-center border border-indigo-500/20 group-hover:scale-110 transition-transform duration-500">
-                      <FileText size={48} className="text-indigo-500" />
+                   <div
+                     className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-3xl flex items-center justify-center border group-hover:scale-110 transition-transform duration-500"
+                     style={{
+                       backgroundColor: currentColors.badgeBg,
+                       borderColor: currentColors.badgeBorder,
+                       color: currentColors.text.accent,
+                     }}
+                   >
+                      <FileText size={48} />
                    </div>
                 </div>
 
@@ -2189,7 +2195,7 @@ export default function Portfolio() {
                     className="flex-1 shimmer-effect h-12 px-6 rounded-xl font-bold text-sm transition-all hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 shadow-md"
                     style={{
                       background: currentColors.gradient.primary,
-                      color: "white",
+                      color: currentColors.text.onPrimary,
                     }}
                   >
                     {isCVLoading ? (
@@ -2222,16 +2228,22 @@ export default function Portfolio() {
           <div
             className="relative w-full max-w-6xl max-h-[95vh] rounded-[32px] overflow-hidden flex flex-col shadow-2xl border transition-all duration-500 scale-in"
             style={{
-              backgroundColor: isDarkMode ? "#1e293b" : "#ffffff",
-              borderColor: "rgba(255, 255, 255, 0.1)"
+              backgroundColor: currentColors.cardSolid,
+              borderColor: currentColors.border,
             }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between backdrop-blur-md bg-white/5 border-b border-white/10">
+            <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between backdrop-blur-md bg-white/5 border-b" style={{ borderColor: currentColors.border }}>
               <div className="flex items-center gap-6">
-                <div className="hidden sm:flex w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 items-center justify-center shadow-lg transform -rotate-3">
-                  <Award size={32} className="text-white" />
+                <div
+                  className="hidden sm:flex w-16 h-16 rounded-2xl items-center justify-center shadow-lg transform -rotate-3"
+                  style={{
+                    background: currentColors.gradient.primary,
+                    color: currentColors.text.onPrimary,
+                  }}
+                >
+                  <Award size={32} />
                 </div>
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight" style={{ color: currentColors.text.primary }}>
@@ -2263,7 +2275,7 @@ export default function Portfolio() {
               };
 
               return (
-                <div className="relative z-10 flex-1 overflow-y-auto flex flex-col items-center justify-start p-4 sm:p-6 bg-slate-950/80">
+                <div className="relative z-10 flex-1 overflow-y-auto flex flex-col items-center justify-start p-4 sm:p-6 bg-[#080C10]/85">
                   {/* Interactive Slider Container */}
                   <div className="relative w-full max-w-5xl flex items-center justify-center group/slider mb-3">
                     {pages.length > 1 && (
@@ -2272,7 +2284,7 @@ export default function Portfolio() {
                           e.stopPropagation();
                           setActiveCertPageIndex((prev) => (prev > 0 ? prev - 1 : pages.length - 1));
                         }}
-                        className="absolute left-2 sm:left-4 z-30 p-3 rounded-full bg-black/75 hover:bg-amber-500 text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl hover:scale-110"
+                        className="absolute left-2 sm:left-4 z-30 p-3 rounded-full bg-black/75 hover:bg-[#1F3A4D] text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl hover:scale-110"
                         title={language === 'en' ? 'Previous Page' : 'Halaman Sebelumnya'}
                       >
                         <ChevronLeft size={24} />
@@ -2289,7 +2301,7 @@ export default function Portfolio() {
                       {/* Zoom hint button */}
                       <button
                         onClick={() => setZoomedImage(currentImg)}
-                        className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-all shadow-md"
+                        className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#98BDD4]/15 hover:bg-[#98BDD4]/30 text-[#DCE7EE] border border-[#98BDD4]/35 text-xs font-semibold transition-all shadow-md"
                       >
                         <Maximize2 size={13} />
                         <span>{language === 'en' ? 'Click for Fullscreen View' : 'Klik untuk Tampilan Penuh / Fullscreen'}</span>
@@ -2302,7 +2314,7 @@ export default function Portfolio() {
                           e.stopPropagation();
                           setActiveCertPageIndex((prev) => (prev < pages.length - 1 ? prev + 1 : 0));
                         }}
-                        className="absolute right-2 sm:right-4 z-30 p-3 rounded-full bg-black/75 hover:bg-amber-500 text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl hover:scale-110"
+                        className="absolute right-2 sm:right-4 z-30 p-3 rounded-full bg-black/75 hover:bg-[#1F3A4D] text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl hover:scale-110"
                         title={language === 'en' ? 'Next Page' : 'Halaman Selanjutnya'}
                       >
                         <ChevronRight size={24} />
@@ -2312,8 +2324,8 @@ export default function Portfolio() {
 
                   {/* Page Title Badge */}
                   {pages.length > 1 && (
-                    <div className="mb-3 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/30 text-xs text-white flex items-center gap-2 shadow-lg backdrop-blur-md">
-                      <span className="font-bold text-amber-400">
+                    <div className="mb-3 px-4 py-1.5 rounded-full bg-[#0F171F]/90 border border-[#98BDD4]/30 text-xs text-white flex items-center gap-2 shadow-lg backdrop-blur-md">
+                      <span className="font-bold text-[#98BDD4]">
                         📄 {language === 'en' ? 'Page' : 'Halaman'} {activeCertPageIndex + 1} / {pages.length}
                       </span>
                       <span className="opacity-40">•</span>
@@ -2332,7 +2344,7 @@ export default function Portfolio() {
                           onClick={() => setActiveCertPageIndex(idx)}
                           className={`relative rounded-lg overflow-hidden border-2 transition-all duration-300 ${
                             activeCertPageIndex === idx
-                              ? "border-amber-400 scale-105 shadow-lg shadow-amber-500/20 ring-2 ring-amber-400/40"
+                              ? "border-[#98BDD4] scale-105 shadow-lg shadow-[#98BDD4]/20 ring-2 ring-[#98BDD4]/40"
                               : "border-transparent opacity-60 hover:opacity-100"
                           }`}
                         >
@@ -2350,11 +2362,14 @@ export default function Portfolio() {
                     <div 
                       className="w-full max-w-3xl p-4 sm:p-5 rounded-2xl backdrop-blur-md border text-center"
                       style={{
-                        backgroundColor: isDarkMode ? "rgba(15, 23, 42, 0.7)" : "rgba(255, 255, 255, 0.9)",
-                        borderColor: isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                        backgroundColor: isDarkMode ? "rgba(15, 23, 31, 0.78)" : "rgba(255, 255, 255, 0.92)",
+                        borderColor: currentColors.border,
                       }}
                     >
-                      <p className="text-xs font-bold uppercase tracking-wider mb-1 text-amber-400">
+                      <p
+                        className="text-xs font-bold uppercase tracking-wider mb-1"
+                        style={{ color: currentColors.text.accent }}
+                      >
                         {language === 'en' ? 'Certificate Overview' : 'Penjelasan Sertifikat'}
                       </p>
                       <p className="text-xs sm:text-sm leading-relaxed" style={{ color: currentColors.text.primary }}>
@@ -2403,8 +2418,11 @@ export default function Portfolio() {
                       }
                       link.click();
                   }}
-                  className="w-full sm:w-auto flex-shrink-0 h-12 px-6 rounded-xl font-bold text-sm transition-all duration-300 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2.5 shadow-md text-white"
-                  style={{ background: currentColors.gradient.primary }}
+                  className="w-full sm:w-auto flex-shrink-0 h-12 px-6 rounded-xl font-bold text-sm transition-all duration-300 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2.5 shadow-md"
+                  style={{
+                    background: currentColors.gradient.primary,
+                    color: currentColors.text.onPrimary,
+                  }}
               >
                   <Download size={18} />
                   <span>

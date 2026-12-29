@@ -13,11 +13,10 @@ export default function Skills({ visibleSections, isDarkMode, currentColors, t }
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="text-center mb-12 sm:mb-16">
           <div
-            className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+            className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4 border"
             style={{
-              backgroundColor: isDarkMode
-                ? "rgba(59, 130, 246, 0.1)"
-                : "rgba(37, 99, 235, 0.1)",
+              backgroundColor: currentColors.badgeBg,
+              borderColor: currentColors.badgeBorder,
               color: currentColors.text.accent,
             }}
           >
@@ -27,7 +26,10 @@ export default function Skills({ visibleSections, isDarkMode, currentColors, t }
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
             {t('skills.title')}
           </h2>
-          <p className="text-sm sm:text-base text-gray-500 max-w-2xl mx-auto">
+          <p
+            className="text-sm sm:text-base max-w-2xl mx-auto"
+            style={{ color: currentColors.text.secondary }}
+          >
             {t('skills.subtitle')}
           </p>
         </div>
