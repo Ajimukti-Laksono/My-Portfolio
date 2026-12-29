@@ -376,6 +376,7 @@ export default function Portfolio() {
 
 
   const getIssuerLogo = (issuer) => {
+    if (issuer.startsWith("Microsoft")) return "https://github.com/microsoft.png";
     if (issuer.includes("Dicoding")) return "https://github.com/dicodingacademy.png";
     if (issuer.includes("IBM")) return "https://github.com/ibm.png";
     if (issuer.includes("Cisco")) return "https://github.com/cisco.png";
@@ -384,8 +385,9 @@ export default function Portfolio() {
     
     let domain = "";
     if (issuer.includes("BSSN") || issuer.includes("Standardisasi")) domain = "bssn.go.id";
-    else if (issuer.includes("Digitalent")) domain = "kominfo.go.id";
-    else if (issuer.includes("Aksademy")) domain = "aksademy.com";
+    else if (issuer.includes("Digitalent") || issuer.includes("Digital Talent")) domain = "kominfo.go.id";
+    else if (issuer.includes("Aksademy") || issuer.includes("AKSADEMY")) domain = "aksademy.com";
+    else if (issuer.includes("Bhayangkara")) domain = "ubharajaya.ac.id";
 
     if (domain) return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
     return null;

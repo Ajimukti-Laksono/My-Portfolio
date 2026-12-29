@@ -28,6 +28,21 @@ import certDicodingKiroP1 from "../assets/certificates/Dicoding Spec-Driven Deve
 import certDicodingKiroP2 from "../assets/certificates/Dicoding Spec-Driven Development dengan Kiro_page_2.png";
 import certDicodingKiroP3 from "../assets/certificates/Dicoding Spec-Driven Development dengan Kiro_page_3.png";
 
+// Dicoding Belajar Fundamental Front-End Web Development
+import certDicodingFrontEndP1 from "../assets/certificates/Dicoding Belajar Fundamental Front-End Web Development_page_1.png";
+import certDicodingFrontEndP2 from "../assets/certificates/Dicoding Belajar Fundamental Front-End Web Development_page_2.png";
+import certDicodingFrontEndP3 from "../assets/certificates/Dicoding Belajar Fundamental Front-End Web Development_page_3.png";
+
+// Dicoding Introduction to Financial Literacy
+import certDicodingFinLitP1 from "../assets/certificates/Dicoding Introduction to Financial Literacy_page_1.png";
+import certDicodingFinLitP2 from "../assets/certificates/Dicoding Introduction to Financial Literacy_page_2.png";
+import certDicodingFinLitP3 from "../assets/certificates/Dicoding Introduction to Financial Literacy_page_3.png";
+
+// Microsoft Elevate, ASEAN Student Exchange & Kuliah Umum Ubhara Jaya
+import certMicrosoftElevate from "../assets/certificates/Microsoft Elevate Data Science dan Gen AI Azure.png";
+import certAseanExchange from "../assets/certificates/ASEAN Student Exchange Summit 2026.png";
+import certKuliahUmumUbhara from "../assets/certificates/Sertifikat Kuliah Umum Fasilkom Ubhara Jaya.png";
+
 export const certificationsData = [
   {
     id: 1,
@@ -75,6 +90,48 @@ export const certificationsData = [
   },
   {
     id: 5,
+    name: {
+      en: "Fundamental Front-End Web Development (Dicoding)",
+      id: "Belajar Fundamental Front-End Web Development (Dicoding)",
+    },
+    issuer: "Dicoding Indonesia",
+    year: "2026",
+    credential: "0LZ0J6910X65",
+    icon: certDicodingFrontEndP1,
+    pages: [certDicodingFrontEndP1, certDicodingFrontEndP2, certDicodingFrontEndP3],
+    vectorIconKey: "code",
+    bgGradient: "linear-gradient(135deg, #2563eb 0%, #1e1b4b 100%)",
+  },
+  {
+    id: 6,
+    name: {
+      en: "Introduction to Financial Literacy (Dicoding)",
+      id: "Introduction to Financial Literacy (Dicoding)",
+    },
+    issuer: "Dicoding Indonesia & DBS Foundation",
+    year: "2026",
+    credential: "KEXLQO6QYPG2",
+    icon: certDicodingFinLitP1,
+    pages: [certDicodingFinLitP1, certDicodingFinLitP2, certDicodingFinLitP3],
+    vectorIconKey: "award",
+    bgGradient: "linear-gradient(135deg, #0ea5e9 0%, #0f172a 100%)",
+  },
+  {
+    id: 7,
+    name: {
+      en: "Microsoft Elevate: Data Science with Fabric & Gen AI with Azure",
+      id: "Microsoft Elevate: Data Science dengan Fabric & Gen AI dengan Azure",
+    },
+    issuer: "Microsoft Indonesia & Dicoding",
+    year: "2026",
+    credential: "PRE6SOPBHU",
+    icon: certMicrosoftElevate,
+    pages: [certMicrosoftElevate],
+    vectorIconKey: "cpu",
+    bgGradient: "linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)",
+  },
+  {
+    id: 8,
     name: { en: "Information Security Management System", id: "Sistem Manajemen Keamanan Informasi (BSN)" },
     issuer: "Badan Standardisasi Nasional",
     year: "2023",
@@ -85,7 +142,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #059669 0%, #064e3b 100%)",
   },
   {
-    id: 6,
+    id: 9,
     name: { en: "Cisco CyberSecurity", id: "Cisco CyberSecurity" },
     issuer: "Cisco Networking Academy",
     year: "2023",
@@ -96,7 +153,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)",
   },
   {
-    id: 7,
+    id: 10,
     name: { en: "Data Analysis With Python", id: "Data Analysis With Python (IBM)" },
     issuer: "IBM Cognitive Class",
     year: "2023",
@@ -107,7 +164,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%)",
   },
   {
-    id: 8,
+    id: 11,
     name: { en: "Python 101 for Data Science", id: "Python 101 for Data Science (IBM)" },
     issuer: "IBM Cognitive Class",
     year: "2023",
@@ -118,7 +175,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #f59e0b 0%, #78350f 100%)",
   },
   {
-    id: 9,
+    id: 12,
     name: { en: "Junior Cybersecurity", id: "Junior Cybersecurity" },
     issuer: "Digital Talent Scholarship",
     year: "2023",
@@ -129,7 +186,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #4f46e5 0%, #312e81 100%)",
   },
   {
-    id: 10,
+    id: 13,
     name: { en: "BSSN Certification", id: "Sertifikat BSSN" },
     issuer: "Badan Siber dan Sandi Negara",
     year: "2023",
@@ -140,7 +197,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #ea580c 0%, #7c2d12 100%)",
   },
   {
-    id: 11,
+    id: 14,
     name: { en: "IAIE Certification", id: "Sertifikat IAIE" },
     issuer: "IAIE",
     year: "2023",
@@ -151,7 +208,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #16a34a 0%, #14532d 100%)",
   },
   {
-    id: 12,
+    id: 15,
     name: { en: "Coursera Achievement", id: "Penghargaan Coursera" },
     issuer: "Coursera",
     year: "2023",
@@ -162,7 +219,7 @@ export const certificationsData = [
     bgGradient: "linear-gradient(135deg, #2563eb 0%, #1e1b4b 100%)",
   },
   {
-    id: 13,
+    id: 16,
     name: { en: "AKSADEMY Certification", id: "Sertifikasi AKSADEMY" },
     issuer: "AKSADEMY",
     year: "2023",
@@ -171,5 +228,33 @@ export const certificationsData = [
     pages: [certAksademy],
     vectorIconKey: "award",
     bgGradient: "linear-gradient(135deg, #8b5cf6 0%, #4c1d95 100%)",
+  },
+  {
+    id: 17,
+    name: {
+      en: "ASEAN Student Exchange Summit 2026 (Honourable Delegate)",
+      id: "ASEAN Student Exchange Summit 2026 (Honourable Delegate)",
+    },
+    issuer: "Studec Academy & Universitas Bhayangkara Jakarta Raya",
+    year: "2026",
+    credential: "ASES-2026",
+    icon: certAseanExchange,
+    pages: [certAseanExchange],
+    vectorIconKey: "globe",
+    bgGradient: "linear-gradient(135deg, #d97706 0%, #1e1b4b 100%)",
+  },
+  {
+    id: 18,
+    name: {
+      en: "Public Lecture: From Campus to Industry (Fasilkom Ubhara Jaya)",
+      id: "Kuliah Umum: Dari Kampus ke Dunia Industri (Fasilkom Ubhara Jaya)",
+    },
+    issuer: "Universitas Bhayangkara Jakarta Raya",
+    year: "2025",
+    credential: "SERTIF/321/XI/2025/FASILKOM-UBJ",
+    icon: certKuliahUmumUbhara,
+    pages: [certKuliahUmumUbhara],
+    vectorIconKey: "award",
+    bgGradient: "linear-gradient(135deg, #16a34a 0%, #064e3b 100%)",
   },
 ];
