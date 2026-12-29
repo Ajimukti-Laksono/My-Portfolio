@@ -518,7 +518,9 @@ export default function DesignArcSlider({
 
                   {/* Badge Header for Model Type */}
                   <div className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wider uppercase backdrop-blur-md bg-black/60 text-white border border-white/20 shadow-sm pointer-events-none">
-                    {model === "desktop" ? "Desktop UI" : "Mobile App"}
+                    {model === "desktop"
+                      ? (language === "en" ? "Desktop UI" : "Antarmuka Desktop")
+                      : (language === "en" ? "Mobile App" : "Aplikasi Mobile")}
                   </div>
 
                   {/* Quick Zoom Preview Icon on Hover or Active Center */}
@@ -549,7 +551,7 @@ export default function DesignArcSlider({
               prevSlide();
             }}
             disabled={isNavigating}
-            aria-label="Previous Design"
+            aria-label={language === "en" ? "Previous Design" : "Desain Sebelumnya"}
             className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-md group disabled:opacity-30 pointer-events-auto"
             style={{
               backgroundColor: currentColors.card,
@@ -566,7 +568,7 @@ export default function DesignArcSlider({
               nextSlide();
             }}
             disabled={isNavigating}
-            aria-label="Next Design"
+            aria-label={language === "en" ? "Next Design" : "Desain Selanjutnya"}
             className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 p-2 sm:p-2.5 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-md group disabled:opacity-30 pointer-events-auto"
             style={{
               backgroundColor: currentColors.card,
@@ -587,7 +589,7 @@ export default function DesignArcSlider({
           <button
             key={i}
             onClick={() => snapToSlide(i)}
-            aria-label={`Desain ${i + 1}`}
+            aria-label={language === "en" ? `Design ${i + 1}` : `Desain ${i + 1}`}
             className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
               i === activeSlideIndex
                 ? isDarkMode

@@ -565,7 +565,7 @@ export default function CurvedProjectsSlider({
                   e.stopPropagation();
                   navigateStep(1);
                 }}
-                aria-label="Previous Project"
+                aria-label={language === "en" ? "Previous Project" : "Proyek Sebelumnya"}
                 className="absolute left-2 sm:left-4 z-30 p-2.5 sm:p-3 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-lg group"
                 style={{
                   backgroundColor: currentColors.card,
@@ -581,7 +581,7 @@ export default function CurvedProjectsSlider({
                   e.stopPropagation();
                   navigateStep(-1);
                 }}
-                aria-label="Next Project"
+                aria-label={language === "en" ? "Next Project" : "Proyek Selanjutnya"}
                 className="absolute right-2 sm:right-4 z-30 p-2.5 sm:p-3 rounded-full backdrop-blur-md border transition-all duration-300 hover:scale-110 active:scale-90 shadow-lg group"
                 style={{
                   backgroundColor: currentColors.card,
@@ -599,7 +599,7 @@ export default function CurvedProjectsSlider({
                 <button
                   key={i}
                   onClick={() => jumpToSlide(i)}
-                  aria-label={`Slide ${i + 1}`}
+                  aria-label={language === "en" ? `Slide ${i + 1}` : `Proyek ${i + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                     i === activeSlideIndex
                       ? isDarkMode

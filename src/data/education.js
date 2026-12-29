@@ -8,13 +8,16 @@ export const educationData = [
     },
     degree: {
       id: "S1 Informatika",
-      en: "Bachelor of Informatics (S1)",
+      en: "Bachelor of Informatics",
     },
     period: {
       id: "2023 – Sekarang",
       en: "2023 – Present",
     },
-    location: "Bekasi, Jawa Barat, Indonesia",
+    location: {
+      id: "Bekasi, Jawa Barat, Indonesia",
+      en: "Bekasi, West Java, Indonesia",
+    },
     logo: "https://www.google.com/s2/favicons?domain=ubharajaya.ac.id&sz=128",
     highlights: {
       id: [

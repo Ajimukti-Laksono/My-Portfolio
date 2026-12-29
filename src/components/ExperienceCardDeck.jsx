@@ -286,7 +286,7 @@ export default function ExperienceCardDeck({
                     ? "w-1.5 bg-white/25 hover:bg-white/40"
                     : "w-1.5 bg-slate-300 hover:bg-slate-400"
                 }`}
-                title={`Foto ${i + 1}`}
+                title={language === "en" ? `Photo ${i + 1}` : `Foto ${i + 1}`}
               />
             ))}
           </div>

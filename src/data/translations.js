@@ -109,7 +109,7 @@ export const translations = {
           message: "Tell me about your project, idea, or questions...",
         },
         messages: {
-          success: "Gmail opened in a new tab — click Send in Gmail to finish!",
+          success: "Your message has been sent directly to ajimuktilaksono567@gmail.com!",
           error: "Failed to send message",
         },
         buttons: {

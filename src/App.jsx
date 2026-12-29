@@ -241,6 +241,10 @@ export default function Portfolio() {
     };
   }, []); // Run once on mount
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -523,7 +527,7 @@ export default function Portfolio() {
                     borderColor: currentColors.border,
                     color: currentColors.text.accent,
                   }}
-                  aria-label="Toggle Theme"
+                  aria-label={language === "en" ? "Toggle Theme" : "Ganti Tema"}
                 >
                   {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
                 </button>
@@ -550,7 +554,7 @@ export default function Portfolio() {
                   color: currentColors.text.primary
                 }}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label="Toggle menu"
+                aria-label={language === "en" ? "Toggle menu" : "Buka/tutup menu"}
               >
                 {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
               </button>
@@ -606,7 +610,7 @@ export default function Portfolio() {
                       className="h-11 flex items-center justify-center gap-2 px-4 rounded-xl border text-xs font-bold transition-colors"
                       style={{ color: currentColors.text.primary, borderColor: currentColors.border }}
                     >
-                      {isDarkMode ? <Sun size={16} /> : <Moon size={16} />} Theme
+                      {isDarkMode ? <Sun size={16} /> : <Moon size={16} />} {language === "en" ? "Theme" : "Tema"}
                     </button>
                   </div>
                   <button
@@ -646,7 +650,7 @@ export default function Portfolio() {
               ? '0 10px 25px rgba(152, 189, 212, 0.24)'
               : '0 10px 25px rgba(31, 58, 77, 0.28)',
           }}
-          aria-label="Back to top"
+          aria-label={language === "en" ? "Back to top" : "Kembali ke atas"}
         >
           <ArrowUpRight className="transform -rotate-45" size={24} />
         </button>
@@ -1082,7 +1086,7 @@ export default function Portfolio() {
                           style={{ color: currentColors.text.secondary }}
                         >
                           <MapPin size={14} className="flex-shrink-0" style={{ color: currentColors.text.accent }} />
-                          <span>{edu.location}</span>
+                          <span>{typeof edu.location === "object" ? edu.location[language] : edu.location}</span>
                         </div>
                       </div>
                     </div>
@@ -2118,7 +2122,7 @@ export default function Portfolio() {
                     {t('cv.modal.title')}
                   </h3>
                   <p className="text-xs font-bold uppercase tracking-widest opacity-60" style={{ color: currentColors.text.secondary }}>
-                    Professional Resume
+                    {language === "en" ? "Professional Resume" : "Resume Profesional"}
                   </p>
                 </div>
               </div>
@@ -2304,7 +2308,7 @@ export default function Portfolio() {
                         className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#98BDD4]/15 hover:bg-[#98BDD4]/30 text-[#DCE7EE] border border-[#98BDD4]/35 text-xs font-semibold transition-all shadow-md"
                       >
                         <Maximize2 size={13} />
-                        <span>{language === 'en' ? 'Click for Fullscreen View' : 'Klik untuk Tampilan Penuh / Fullscreen'}</span>
+                        <span>{language === 'en' ? 'Click for Fullscreen View' : 'Klik untuk Tampilan Penuh'}</span>
                       </button>
                     </div>
 
