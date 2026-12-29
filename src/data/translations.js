@@ -5,6 +5,7 @@ export const translations = {
       about: "About",
       skills: "Skills",
       certifications: "Certifications",
+      education: "Education",
       experience: "Experience",
       projects: "Projects",
       contact: "Contact",
@@ -55,6 +56,10 @@ export const translations = {
         backend: "Backend & Programming",
         tools: "Tools & Workflow",
       }
+    },
+    education: {
+      badge: "Academic Background",
+      title: "Education",
     },
     experience: {
       badge: "Career Journey",
@@ -144,6 +149,7 @@ export const translations = {
       about: "Tentang",
       skills: "Keahlian",
       certifications: "Sertifikasi",
+      education: "Pendidikan",
       experience: "Pengalaman",
       projects: "Proyek",
       contact: "Kontak",
@@ -194,6 +200,10 @@ export const translations = {
         backend: "Backend & Pemrograman",
         tools: "Alat & Penunjang Kerja",
       }
+    },
+    education: {
+      badge: "Latar Belakang Akademik",
+      title: "Pendidikan",
     },
     experience: {
       badge: "Perjalanan Karir",

@@ -56,12 +56,12 @@ export default function CleanAbout({ t, isDarkMode, currentColors, professionalD
         
         {/* Text Section */}
         <div>
-          <h3 
-            className="text-2xl sm:text-3xl font-bold mb-6 leading-tight" 
+          <p 
+            className="text-base sm:text-lg leading-relaxed mb-4" 
             style={{ color: currentColors.text.primary }}
           >
             {t('about.p1')}
-          </h3>
+          </p>
           <p 
             className="text-base sm:text-lg leading-relaxed mb-4 opacity-90" 
             style={{ color: currentColors.text.secondary }}

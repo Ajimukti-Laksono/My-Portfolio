@@ -288,7 +288,7 @@ export default function CurvedProjectsSlider({
   return (
     <section
       id="projects"
-      className={`relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 overflow-hidden ${
+      className={`scroll-mt-24 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 overflow-hidden ${
         visibleSections?.has?.("projects") ? "scroll-reveal visible" : "scroll-reveal"
       }`}
     >
@@ -321,7 +321,7 @@ export default function CurvedProjectsSlider({
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3">
-            {language === "en" ? "Our Work" : "Karya & Proyek"}
+            {language === "en" ? "My Work" : "Karya & Proyek"}
           </h2>
           <p
             className="text-base sm:text-lg max-w-2xl mx-auto px-4 opacity-80 transition-all duration-300"
@@ -339,20 +339,21 @@ export default function CurvedProjectsSlider({
           {/* Category Toggle: [ Website ] vs [ Desain ] with Smooth Sliding Indicator Pill */}
           <div className="flex items-center justify-center gap-2 mt-5">
             <div
-              className="relative inline-flex p-1 rounded-xl border backdrop-blur-md shadow-sm"
+              className="relative inline-grid grid-cols-2 p-1 rounded-xl border backdrop-blur-md shadow-sm"
               style={{
                 backgroundColor: isDarkMode
                   ? "rgba(30, 41, 59, 0.7)"
                   : "rgba(241, 245, 249, 0.9)",
-                borderColor: isDarkMode
+                borderColor: currentColors.border || (isDarkMode
                   ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(0, 0, 0, 0.08)",
+                  : "rgba(0, 0, 0, 0.08)"),
               }}
             >
               {/* Animated Sliding Background Pill */}
               <div
-                className="absolute top-1 bottom-1 rounded-lg bg-blue-600 shadow-md transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                className="absolute top-1 bottom-1 rounded-lg shadow-md transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                 style={{
+                  background: currentColors.gradient?.primary || "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
                   left: activeTab === "website" ? "4px" : "calc(50% + 2px)",
                   width: "calc(50% - 6px)",
                 }}
@@ -360,7 +361,7 @@ export default function CurvedProjectsSlider({
 
               <button
                 onClick={() => setActiveTab("website")}
-                className={`relative z-10 flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-200 ${
+                className={`relative z-10 h-9 flex items-center justify-center gap-2 px-5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${
                   activeTab === "website"
                     ? "text-white"
                     : isDarkMode
@@ -374,7 +375,7 @@ export default function CurvedProjectsSlider({
 
               <button
                 onClick={() => setActiveTab("design")}
-                className={`relative z-10 flex items-center justify-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-200 ${
+                className={`relative z-10 h-9 flex items-center justify-center gap-2 px-5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${
                   activeTab === "design"
                     ? "text-white"
                     : isDarkMode
@@ -660,7 +661,7 @@ export default function CurvedProjectsSlider({
                       href={activeSlide.project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:opacity-90 hover:scale-105"
+                      className="h-10 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:opacity-95 hover:scale-[1.03] active:scale-95"
                       style={{
                         background: currentColors.gradient.primary,
                         color: "white",
@@ -673,11 +674,11 @@ export default function CurvedProjectsSlider({
 
                   <button
                     onClick={() => onSelectProject(activeSlide.project)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all duration-300 hover:bg-black/5 dark:hover:bg-white/5 hover:scale-105"
+                    className="h-10 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold border transition-all duration-300 hover:bg-black/5 dark:hover:bg-white/5 hover:scale-[1.03] active:scale-95"
                     style={{
-                      borderColor: isDarkMode
+                      borderColor: currentColors.border || (isDarkMode
                         ? "rgba(255, 255, 255, 0.15)"
-                        : "rgba(0, 0, 0, 0.15)",
+                        : "rgba(0, 0, 0, 0.15)"),
                       color: currentColors.text.primary,
                     }}
                   >

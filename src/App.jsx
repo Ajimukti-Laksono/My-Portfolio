@@ -40,6 +40,7 @@ import {
   ZoomIn,
   Maximize2,
   Camera,
+  GraduationCap,
 } from "lucide-react";
 import profilePhoto from "./assets/foto_profile.jpeg";
 import profilePhotoNobg from "./assets/foto_profile_nobg.png";
@@ -61,6 +62,7 @@ import certAksademy from "./assets/certificates/AKSADEMY.jpg";
 
 // Data Imports
 import { professionalData } from "./data/profile";
+import { educationData } from "./data/education";
 import { experienceData } from "./data/experience";
 import {
   projectsData,
@@ -134,6 +136,7 @@ export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [showCVModal, setShowCVModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -172,6 +175,7 @@ export default function Portfolio() {
 
   const handleScroll = () => {
     setIsScrolled(window.scrollY > 50);
+    setShowBackToTop(window.scrollY > 300);
 
     const windowHeight = window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -184,6 +188,7 @@ export default function Portfolio() {
       "about",
       "skills",
       "certifications",
+      "education",
       "experience",
       "projects",
       "contact",
@@ -419,52 +424,66 @@ export default function Portfolio() {
 
         {/* Elegant Floating Navigation - LUXURY REFINED */}
         <nav
-          className={`absolute left-1/2 -translate-x-1/2 transition-all duration-500 pointer-events-auto ${isScrolled ? "top-4 w-[95%] lg:w-[85%] xl:w-[75%]" : "top-0 w-full"}`}
+          className={`absolute left-1/2 -translate-x-1/2 transition-all duration-500 pointer-events-auto ${
+            isScrolled ? "top-3 sm:top-4 w-[95%] max-w-6xl" : "top-0 w-full"
+          }`}
         >
           <div 
-            className={`mx-auto px-4 lg:px-6 py-2 transition-all duration-500 ${isScrolled ? "rounded-2xl border backdrop-blur-3xl shadow-2xl" : "backdrop-blur-sm border-b"}`}
+            className={`mx-auto px-4 sm:px-5 lg:px-6 py-2 transition-all duration-500 ${
+              isScrolled ? "rounded-2xl border backdrop-blur-3xl shadow-xl" : "backdrop-blur-sm border-b"
+            }`}
             style={{
               backgroundColor: isScrolled
                 ? isDarkMode
-                  ? "rgba(2, 6, 23, 0.85)"
-                  : "rgba(255, 255, 255, 0.85)"
+                  ? "rgba(10, 15, 29, 0.88)"
+                  : "rgba(255, 255, 255, 0.92)"
                 : "transparent",
-              borderColor: isScrolled 
-                ? isDarkMode ? "rgba(99, 102, 241, 0.3)" : "rgba(99, 102, 241, 0.15)"
-                : currentColors.border,
+              borderColor: currentColors.border,
             }}
           >
-            <div className="flex items-center justify-between h-14 sm:h-16">
-
+            <div className="flex items-center justify-between gap-2 h-12 sm:h-14 max-w-6xl mx-auto">
+              {/* Mobile Brand Title */}
+              <button
+                onClick={() => scrollToSection("home")}
+                className="lg:hidden text-sm sm:text-base font-extrabold tracking-tight"
+                style={{ color: currentColors.text.primary }}
+              >
+                Aji Mukti <span style={{ color: currentColors.text.accent }}>L.</span>
+              </button>
 
               {/* Desktop Navigation */}
-              <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+              <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
                 {[
                   "Home",
                   "About",
                   "Skills",
                   "Certifications",
+                  "Education",
                   "Experience",
                   "Projects",
                   "Contact",
                 ].map((item) => {
                   const sectionId = item.toLowerCase();
+                  const isActive = activeSection === sectionId;
                   return (
                     <button
                       key={item}
                       onClick={() => scrollToSection(sectionId)}
-                      className={`px-3 xl:px-4 py-2 text-[12px] xl:text-sm font-bold rounded-xl transition-all duration-300 ${activeSection === sectionId ? "shadow-md" : "hover:scale-105 opacity-70 hover:opacity-100"}`}
+                      className={`h-9 px-2.5 xl:px-3.5 text-xs xl:text-[13px] font-semibold rounded-xl whitespace-nowrap inline-flex items-center justify-center transition-all duration-200 ${
+                        isActive ? "" : "opacity-75 hover:opacity-100"
+                      }`}
                       style={{
-                        color:
-                          activeSection === sectionId
-                            ? currentColors.text.accent
-                            : currentColors.text.primary,
-                        backgroundColor:
-                          activeSection === sectionId
-                            ? isDarkMode
-                              ? "rgba(99, 102, 241, 0.2)"
-                              : "rgba(79, 70, 229, 0.1)"
-                            : "transparent",
+                        color: isActive
+                          ? currentColors.text.accent
+                          : currentColors.text.primary,
+                        backgroundColor: isActive
+                          ? isDarkMode
+                            ? "rgba(252, 163, 17, 0.15)"
+                            : "rgba(217, 119, 6, 0.12)"
+                          : "transparent",
+                        border: isActive
+                          ? `1px solid ${isDarkMode ? "rgba(252, 163, 17, 0.3)" : "rgba(217, 119, 6, 0.24)"}`
+                          : "1px solid transparent",
                       }}
                     >
                       {t(`nav.${sectionId}`)}
@@ -474,50 +493,55 @@ export default function Portfolio() {
               </div>
 
               {/* Action Group */}
-              <div className="hidden lg:flex items-center gap-2 xl:gap-3">
-                 <button
-                    onClick={() => setLanguage(language === "en" ? "id" : "en")}
-                    className="p-2 rounded-xl transition-all duration-300 hover:scale-110 flex items-center gap-2 border"
-                    style={{
-                      backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
-                      color: currentColors.text.primary,
-                      borderColor: currentColors.border,
-                    }}
-                  >
-                    <Languages size={18} />
-                    <span className="text-xs font-black uppercase">{language}</span>
-                  </button>
+              <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
+                <div
+                  className="h-5 w-px mr-0.5"
+                  style={{ backgroundColor: currentColors.border }}
+                />
 
-                  <button
-                    onClick={() => setIsDarkMode(!isDarkMode)}
-                    className="p-2 rounded-xl transition-all duration-300 hover:scale-110 border"
-                    style={{
-                       backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
-                       borderColor: currentColors.border,
-                       color: isDarkMode ? "#fbbf24" : "#475569",
-                    }}
-                    aria-label="Toggle Theme"
-                  >
-                    {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-                  </button>
+                <button
+                  onClick={() => setLanguage(language === "en" ? "id" : "en")}
+                  className="h-9 px-3 rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-1.5 border flex-shrink-0"
+                  style={{
+                    backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
+                    color: currentColors.text.primary,
+                    borderColor: currentColors.border,
+                  }}
+                  title={language === "en" ? "Switch Language" : "Ganti Bahasa"}
+                >
+                  <Languages size={15} />
+                  <span className="text-xs font-bold uppercase leading-none">{language}</span>
+                </button>
 
-                  <button
-                    onClick={handleViewCV}
-                    className="shimmer-effect px-3 xl:px-4 py-2 text-xs font-black rounded-xl transition-all duration-300 hover:scale-105 flex items-center gap-2 shadow-lg flex-shrink-0"
-                    style={{
-                      background: currentColors.gradient.primary,
-                      color: "white",
-                    }}
-                  >
-                    <Download size={14} />
-                    <span className="hidden xl:inline">{t('cv.download')}</span>
-                    <span className="xl:hidden">CV</span>
-                  </button>
+                <button
+                  onClick={() => setIsDarkMode(!isDarkMode)}
+                  className="h-9 w-9 rounded-xl transition-all duration-200 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center border flex-shrink-0"
+                  style={{
+                    backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
+                    borderColor: currentColors.border,
+                    color: isDarkMode ? "#fbbf24" : "#475569",
+                  }}
+                  aria-label="Toggle Theme"
+                >
+                  {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
+                </button>
+
+                <button
+                  onClick={handleViewCV}
+                  className="shimmer-effect h-9 px-3.5 xl:px-4 text-xs font-bold rounded-xl whitespace-nowrap transition-all duration-200 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-1.5 shadow-md flex-shrink-0"
+                  style={{
+                    background: currentColors.gradient.primary,
+                    color: "white",
+                  }}
+                >
+                  <Download size={14} />
+                  <span>{t('cv.download')}</span>
+                </button>
               </div>
 
               {/* Mobile Menu Button */}
               <button
-                className="lg:hidden p-2 rounded-xl transition-colors border"
+                className="lg:hidden h-10 w-10 rounded-xl inline-flex items-center justify-center transition-colors border flex-shrink-0"
                 style={{
                   backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.03)",
                   borderColor: currentColors.border,
@@ -526,7 +550,7 @@ export default function Portfolio() {
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label="Toggle menu"
               >
-                {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
               </button>
             </div>
           </div>
@@ -546,6 +570,7 @@ export default function Portfolio() {
                   "About",
                   "Skills",
                   "Certifications",
+                  "Education",
                   "Experience",
                   "Projects",
                   "Contact",
@@ -565,20 +590,36 @@ export default function Portfolio() {
                     </button>
                   );
                 })}
-                <div className="pt-4 mt-4 border-t grid grid-cols-2 gap-2" style={{ borderColor: currentColors.border }}>
+                <div className="pt-3 mt-3 border-t space-y-2" style={{ borderColor: currentColors.border }}>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => setLanguage(language === "en" ? "id" : "en")}
+                      className="h-11 flex items-center justify-center gap-2 px-4 rounded-xl border text-xs font-bold uppercase transition-colors"
+                      style={{ color: currentColors.text.primary, borderColor: currentColors.border }}
+                    >
+                      <Languages size={16} /> {language}
+                    </button>
+                    <button
+                      onClick={() => setIsDarkMode(!isDarkMode)}
+                      className="h-11 flex items-center justify-center gap-2 px-4 rounded-xl border text-xs font-bold transition-colors"
+                      style={{ color: currentColors.text.primary, borderColor: currentColors.border }}
+                    >
+                      {isDarkMode ? <Sun size={16} /> : <Moon size={16} />} Theme
+                    </button>
+                  </div>
                   <button
-                    onClick={() => setLanguage(language === "en" ? "id" : "en")}
-                    className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border text-xs font-black uppercase"
-                    style={{ color: currentColors.text.primary, borderColor: currentColors.border }}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      handleViewCV();
+                    }}
+                    className="shimmer-effect h-11 w-full px-4 rounded-xl text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-md"
+                    style={{
+                      background: currentColors.gradient.primary,
+                      color: "white",
+                    }}
                   >
-                    <Languages size={16} /> {language}
-                  </button>
-                  <button
-                    onClick={() => setIsDarkMode(!isDarkMode)}
-                    className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border text-xs font-black"
-                    style={{ color: currentColors.text.primary, borderColor: currentColors.border }}
-                  >
-                    {isDarkMode ? <Sun size={16} /> : <Moon size={16} />} Theme
+                    <Download size={16} />
+                    <span>{t("cv.download")}</span>
                   </button>
                 </div>
               </div>
@@ -589,7 +630,13 @@ export default function Portfolio() {
         {/* Back to Top Button */}
         <button
           onClick={() => scrollToSection("home")}
-          className={`absolute bottom-8 right-8 p-3 rounded-full transition-all duration-500 shadow-2xl hover:scale-110 flex items-center justify-center pointer-events-auto ${isScrolled ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"}`}
+          aria-hidden={!showBackToTop}
+          tabIndex={showBackToTop ? 0 : -1}
+          className={`absolute bottom-8 right-8 p-3 rounded-full transition-all duration-500 shadow-2xl hover:scale-110 flex items-center justify-center ${
+            showBackToTop
+              ? "opacity-100 translate-y-0 visible pointer-events-auto"
+              : "opacity-0 translate-y-10 invisible pointer-events-none"
+          }`}
           style={{
             background: currentColors.gradient.primary,
             color: "white",
@@ -609,7 +656,7 @@ export default function Portfolio() {
       {/* Hero Section - Inspired by Pinterest Reference */}
       <section
         id="home"
-        className="relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+        className="scroll-mt-24 relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
       >
         {/* Background Ambient Glows */}
         <div
@@ -669,26 +716,26 @@ export default function Portfolio() {
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4 justify-center lg:justify-start mb-10">
+              <div className="flex flex-wrap gap-3.5 justify-center lg:justify-start mb-10">
                 <button
                   onClick={(e) => { createRipple(e); scrollToSection("projects"); }}
-                  className="px-8 py-4 rounded-xl font-bold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] flex items-center gap-2 text-sm sm:text-base text-white shadow-xl"
+                  className="relative overflow-hidden h-12 px-7 rounded-xl font-bold transition-all duration-300 hover:scale-[1.03] active:scale-95 hover:shadow-[0_8px_25px_rgba(245,158,11,0.35)] inline-flex items-center justify-center gap-2 text-sm sm:text-base text-white shadow-lg"
                   style={{ background: currentColors.gradient.primary }}
                 >
-                  {t('hero.viewProjects')}
+                  <span>{t('hero.viewProjects')}</span>
                   <ArrowUpRight size={18} />
                 </button>
 
                 <button
                   onClick={(e) => { createRipple(e); scrollToSection("contact"); }}
-                  className="px-7 py-4 rounded-xl font-bold transition-all duration-300 border text-sm sm:text-base hover:scale-105 backdrop-blur-md shadow-sm"
+                  className="relative overflow-hidden h-12 px-7 rounded-xl font-bold transition-all duration-300 border text-sm sm:text-base hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 backdrop-blur-md shadow-sm"
                   style={{
                     borderColor: currentColors.border,
                     color: currentColors.text.primary,
                     backgroundColor: isDarkMode ? "rgba(20, 33, 61, 0.5)" : "rgba(255, 255, 255, 0.9)",
                   }}
                 >
-                  {t('hero.getInTouch')}
+                  <span>{t('hero.getInTouch')}</span>
                 </button>
               </div>
 
@@ -752,7 +799,7 @@ export default function Portfolio() {
       {/* About Section - RESPONSIVE */}
       <section
         id="about"
-        className={`relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("about") ? "scroll-reveal visible" : "scroll-reveal"}`}
+        className={`scroll-mt-24 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("about") ? "scroll-reveal visible" : "scroll-reveal"}`}
       >
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
@@ -799,7 +846,7 @@ export default function Portfolio() {
       {/* Certifications Section - RESPONSIVE */}
       <section
         id="certifications"
-        className={`relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("certifications") ? "scroll-reveal visible" : "scroll-reveal"}`}
+        className={`scroll-mt-24 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("certifications") ? "scroll-reveal visible" : "scroll-reveal"}`}
       >
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
@@ -896,12 +943,23 @@ export default function Portfolio() {
                           {cert.year}
                         </div>
 
-                        <div className="flex items-center gap-2 group-hover:text-blue-500 transition-colors">
-                          <span className="text-xs font-semibold opacity-60 uppercase tracking-wider" style={{ color: currentColors.text.secondary }}>ID:</span>
-                          <span className="font-mono text-xs font-bold" style={{ color: currentColors.text.primary }}>
-                            {cert.credential}
-                          </span>
-                        </div>
+                        {cert.credential ? (
+                          <div className="flex items-center gap-1.5 min-w-0 group-hover:text-blue-500 transition-colors">
+                            <span className="text-xs font-semibold opacity-60 uppercase tracking-wider flex-shrink-0" style={{ color: currentColors.text.secondary }}>ID:</span>
+                            <span
+                              className="font-mono text-xs font-bold truncate max-w-[150px] sm:max-w-[175px]"
+                              style={{ color: currentColors.text.primary }}
+                              title={cert.credential}
+                            >
+                              {cert.credential}
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1 text-xs font-semibold text-emerald-500">
+                            <CheckCircle2 size={13} />
+                            <span>{t("certifications.verified")}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -915,10 +973,10 @@ export default function Portfolio() {
             <div className="mt-12 text-center">
               <button
                 onClick={() => setShowAllCertifications(!showAllCertifications)}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-sm transition-all duration-300 hover:scale-105 border shadow-xl backdrop-blur-md"
+                className="group h-12 px-7 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2.5 transition-all duration-300 hover:scale-[1.03] active:scale-95 border shadow-md backdrop-blur-md"
                 style={{
-                  backgroundColor: isDarkMode ? "rgba(15, 23, 42, 0.8)" : "rgba(255, 255, 255, 0.9)",
-                  borderColor: isDarkMode ? "rgba(99, 102, 241, 0.3)" : "rgba(99, 102, 241, 0.2)",
+                  backgroundColor: isDarkMode ? "rgba(20, 33, 61, 0.8)" : "rgba(255, 255, 255, 0.95)",
+                  borderColor: currentColors.border,
                   color: currentColors.text.primary,
                 }}
               >
@@ -933,7 +991,8 @@ export default function Portfolio() {
                 </span>
                 <ChevronDown
                   size={18}
-                  className={`transition-transform duration-500 text-indigo-500 group-hover:translate-y-0.5 ${
+                  style={{ color: currentColors.text.accent }}
+                  className={`transition-transform duration-500 group-hover:translate-y-0.5 ${
                     showAllCertifications ? "rotate-180" : ""
                   }`}
                 />
@@ -943,10 +1002,142 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* Education Section - RESPONSIVE */}
+      <section
+        id="education"
+        className={`scroll-mt-24 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("education") ? "scroll-reveal visible" : "scroll-reveal"}`}
+      >
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="text-center mb-12 sm:mb-16">
+            <div
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm mb-4"
+              style={{
+                backgroundColor: isDarkMode
+                  ? "rgba(59, 130, 246, 0.1)"
+                  : "rgba(37, 99, 235, 0.1)",
+                color: currentColors.text.accent,
+              }}
+            >
+              <GraduationCap size={16} />
+              <span>{t("education.badge")}</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
+              {t("education.title")}
+            </h2>
+          </div>
+
+          <div className="relative max-w-5xl mx-auto">
+            {educationData.map((edu) => (
+              <div key={edu.id} className="relative mb-8 sm:mb-10 w-full">
+                <div
+                  className="p-6 sm:p-8 lg:p-9 rounded-2xl sm:rounded-3xl border transition-all duration-300 hover:shadow-2xl group"
+                  style={{
+                    backgroundColor: currentColors.card,
+                    borderColor: currentColors.border,
+                    boxShadow: isDarkMode
+                      ? "0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+                      : "0 10px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+                  }}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-black/5 dark:border-white/10">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-2 flex items-center justify-center flex-shrink-0 bg-white shadow-md border border-slate-200/80 dark:border-slate-700/80 transition-transform duration-300 group-hover:scale-105">
+                        {edu.logo ? (
+                          <img
+                            src={edu.logo}
+                            alt={edu.institution}
+                            className="w-full h-full object-contain"
+                            onError={(e) => {
+                              e.target.style.display = "none";
+                            }}
+                          />
+                        ) : (
+                          <GraduationCap size={28} style={{ color: currentColors.text.accent }} />
+                        )}
+                      </div>
+
+                      <div>
+                        <h3
+                          className="text-xl sm:text-2xl font-extrabold tracking-tight"
+                          style={{ color: currentColors.text.primary }}
+                        >
+                          {edu.degree[language]}
+                        </h3>
+                        <p className="font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400 mt-0.5">
+                          {edu.institution} — {edu.faculty[language]}
+                        </p>
+                        <div
+                          className="flex items-center gap-1.5 text-xs sm:text-sm mt-1.5 opacity-80"
+                          style={{ color: currentColors.text.secondary }}
+                        >
+                          <MapPin size={14} className="text-rose-500 flex-shrink-0" />
+                          <span>{edu.location}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      className="self-start sm:self-auto flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm border shadow-sm flex-shrink-0"
+                      style={{
+                        backgroundColor: isDarkMode
+                          ? "rgba(59, 130, 246, 0.12)"
+                          : "rgba(37, 99, 235, 0.08)",
+                        borderColor: isDarkMode
+                          ? "rgba(59, 130, 246, 0.25)"
+                          : "rgba(37, 99, 235, 0.2)",
+                        color: currentColors.text.accent,
+                      }}
+                    >
+                      <Calendar size={14} className="flex-shrink-0" />
+                      <span>{edu.period[language]}</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-5">
+                    <ul className="space-y-3">
+                      {edu.highlights[language].map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-3 text-sm sm:text-base">
+                          <ChevronRight size={18} className="flex-shrink-0 mt-0.5 text-blue-500" />
+                          <span style={{ color: currentColors.text.secondary }} className="leading-relaxed">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {edu.coursework && edu.coursework[language]?.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {edu.coursework[language].map((course, cIdx) => (
+                          <span
+                            key={cIdx}
+                            className="px-3 py-1 text-xs font-semibold rounded-lg border shadow-xs"
+                            style={{
+                              backgroundColor: isDarkMode
+                                ? "rgba(30, 41, 59, 0.6)"
+                                : "rgba(241, 245, 249, 0.8)",
+                              borderColor: isDarkMode
+                                ? "rgba(255, 255, 255, 0.08)"
+                                : "rgba(0, 0, 0, 0.08)",
+                              color: currentColors.text.secondary,
+                            }}
+                          >
+                            {course}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Experience Section - RESPONSIVE TIMELINE */}
       <section
         id="experience"
-        className={`relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("experience") ? "scroll-reveal visible" : "scroll-reveal"}`}
+        className={`scroll-mt-24 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("experience") ? "scroll-reveal visible" : "scroll-reveal"}`}
       >
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
@@ -1133,7 +1324,7 @@ export default function Portfolio() {
       {/* Contact Section - RESPONSIVE */}
       <section
         id="contact"
-        className={`relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("contact") ? "scroll-reveal visible" : "scroll-reveal"}`}
+        className={`scroll-mt-24 relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 transition-all duration-1000 ${visibleSections.has("contact") ? "scroll-reveal visible" : "scroll-reveal"}`}
       >
         <div className="relative z-10 max-w-4xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
@@ -1864,20 +2055,20 @@ export default function Portfolio() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t flex flex-wrap gap-4" style={{ borderColor: currentColors.border }}>
+              <div className="mt-8 pt-6 border-t flex flex-wrap gap-3" style={{ borderColor: currentColors.border }}>
                 {selectedProject.liveUrl && (
                   <a
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 min-w-[140px] px-6 py-3 rounded-xl font-bold text-center transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-lg"
+                    className="flex-1 min-w-[140px] h-11 px-5 rounded-xl font-bold text-sm text-center transition-all duration-300 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 shadow-md"
                     style={{
                       background: currentColors.gradient.primary,
                       color: "white",
                     }}
                   >
-                    <ExternalLink size={18} />
-                    {language === 'en' ? 'Try Live Demo' : 'Coba Demo Langsung'}
+                    <ExternalLink size={16} />
+                    <span>{language === 'en' ? 'Try Live Demo' : 'Coba Demo Langsung'}</span>
                   </a>
                 )}
                 {selectedProject.link && selectedProject.link !== "#" && (
@@ -1885,15 +2076,15 @@ export default function Portfolio() {
                     href={selectedProject.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 min-w-[140px] px-6 py-3 rounded-xl font-bold text-center transition-all duration-300 hover:bg-opacity-80 flex items-center justify-center gap-2 border shadow-sm"
+                    className="flex-1 min-w-[140px] h-11 px-5 rounded-xl font-bold text-sm text-center transition-all duration-300 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 border shadow-sm"
                     style={{
                       borderColor: currentColors.border,
                       color: currentColors.text.primary,
-                      backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.05)",
+                      backgroundColor: isDarkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.04)",
                     }}
                   >
-                    <Github size={18} />
-                    {language === 'en' ? 'Source Code' : 'Kode Sumber'}
+                    <Github size={16} />
+                    <span>{language === 'en' ? 'Source Code' : 'Kode Sumber'}</span>
                   </a>
                 )}
               </div>
@@ -1976,26 +2167,26 @@ export default function Portfolio() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                   <button
+                  <button
                     onClick={() => {
                       const cvUrl = "https://drive.google.com/file/d/YOUR_FILE_ID/view";
                       window.open(cvUrl, "_blank");
                     }}
-                    className="flex-1 px-6 py-4 rounded-2xl font-black text-sm transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 border shadow-lg"
+                    className="flex-1 h-12 px-6 rounded-xl font-bold text-sm transition-all hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 border shadow-sm"
                     style={{
-                      borderColor: isDarkMode ? "rgba(255,255,255,0.1)" : "rgba(99, 102, 241, 0.1)",
+                      borderColor: currentColors.border,
                       backgroundColor: isDarkMode ? "rgba(255,255,255,0.05)" : "white",
                       color: currentColors.text.primary
                     }}
                   >
-                    <Eye size={18} />
-                    {language === 'en' ? 'View Online' : 'Lihat Online'}
+                    <Eye size={17} />
+                    <span>{language === 'en' ? 'View Online' : 'Lihat Online'}</span>
                   </button>
 
                   <button
                     onClick={handleDownloadCV}
                     disabled={isCVLoading}
-                    className="flex-1 shimmer-effect px-6 py-4 rounded-2xl font-black text-sm transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-[0_10px_20px_-10px_rgba(79,70,229,0.5)]"
+                    className="flex-1 shimmer-effect h-12 px-6 rounded-xl font-bold text-sm transition-all hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2 shadow-md"
                     style={{
                       background: currentColors.gradient.primary,
                       color: "white",
@@ -2005,8 +2196,8 @@ export default function Portfolio() {
                       <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     ) : (
                       <>
-                        <Download size={18} />
-                        {t('cv.modal.buttons.download')}
+                        <Download size={17} />
+                        <span>{t('cv.modal.buttons.download')}</span>
                       </>
                     )}
                   </button>
@@ -2177,13 +2368,13 @@ export default function Portfolio() {
 
             {/* Modal Footer */}
             <div className="relative z-10 p-6 sm:p-8 backdrop-blur-md bg-white/5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-8">
-                <div>
+              <div className="flex items-center gap-8 min-w-0">
+                <div className="min-w-0">
                    <p className="text-[10px] uppercase font-bold tracking-[0.2em] opacity-50" style={{ color: currentColors.text.secondary }}>
-                    ID Kredensial
+                    {t("certifications.credential")}
                   </p>
-                  <p className="font-mono text-base font-black" style={{ color: currentColors.text.accent }}>
-                    {selectedCert.credential}
+                  <p className="font-mono text-sm sm:text-base font-black break-all" style={{ color: currentColors.text.accent }}>
+                    {selectedCert.credential || t("certifications.verified")}
                   </p>
                 </div>
                 {selectedCert.level && (
@@ -2212,12 +2403,15 @@ export default function Portfolio() {
                       }
                       link.click();
                   }}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl font-black transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 shadow-lg bg-gradient-to-r from-amber-500 to-orange-600 text-white"
+                  className="w-full sm:w-auto flex-shrink-0 h-12 px-6 rounded-xl font-bold text-sm transition-all duration-300 hover:scale-[1.03] active:scale-95 inline-flex items-center justify-center gap-2.5 shadow-md text-white"
+                  style={{ background: currentColors.gradient.primary }}
               >
-                   <Download size={20} />
-                  {selectedCert.pdfUrl
-                    ? (language === 'en' ? 'Download Full PDF' : 'Unduh PDF Lengkap')
-                    : t('certifications.download')}
+                  <Download size={18} />
+                  <span>
+                    {selectedCert.pdfUrl
+                      ? (language === 'en' ? 'Download Full PDF' : 'Unduh PDF Lengkap')
+                      : t('certifications.download')}
+                  </span>
               </button>
             </div>
           </div>

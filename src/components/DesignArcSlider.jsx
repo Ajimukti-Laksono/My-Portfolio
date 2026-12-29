@@ -331,7 +331,7 @@ export default function DesignArcSlider({
       {/* ======================================================== */}
       <div className="flex items-center justify-center mb-5 sm:mb-6">
         <div
-          className="relative inline-flex p-1 rounded-xl border backdrop-blur-md shadow-xs"
+          className="relative inline-grid grid-cols-2 p-1 rounded-xl border backdrop-blur-md shadow-xs"
           style={{
             backgroundColor: isDarkMode
               ? "rgba(15, 23, 42, 0.6)"
@@ -649,7 +649,7 @@ export default function DesignArcSlider({
           <div className="flex items-center justify-center gap-3">
             <button
               onClick={() => setSelectedModalProject(currentActiveProject)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:opacity-90 hover:scale-105"
+              className="h-10 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300 hover:opacity-95 hover:scale-[1.03] active:scale-95"
               style={{
                 background: currentColors.gradient.primary,
                 color: "white",
@@ -661,11 +661,11 @@ export default function DesignArcSlider({
 
             <button
               onClick={() => setSelectedModalProject(currentActiveProject)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all duration-300 hover:bg-black/5 dark:hover:bg-white/5 hover:scale-105"
+              className="h-10 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold border transition-all duration-300 hover:bg-black/5 dark:hover:bg-white/5 hover:scale-[1.03] active:scale-95"
               style={{
-                borderColor: isDarkMode
+                borderColor: currentColors.border || (isDarkMode
                   ? "rgba(255, 255, 255, 0.15)"
-                  : "rgba(0, 0, 0, 0.15)",
+                  : "rgba(0, 0, 0, 0.15)"),
                 color: currentColors.text.primary,
               }}
             >
